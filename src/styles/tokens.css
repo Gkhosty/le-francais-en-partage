@@ -1,0 +1,59 @@
+/* Couleurs, typographies et espacements relevés dans « Le français en partage » (livret A4, 28 pages). */
+:root {
+  /* Encres */
+  --c-ink: #14242a;
+  --c-ink-soft: #2c3b40;
+  --c-teal-ink: #0c3a3f;
+  --c-teal-mid: #135a5e;
+  --c-muted: #5e6e72;
+  --c-muted-2: #4b5a5e;
+  --c-label: #98a4a6;
+  --c-navy: #1e306f;
+  --c-navy-deep: #14224d;
+  --c-navy-poster: #1d2b53;
+
+  /* Accents */
+  --c-orange: #ff7f57;
+  --c-orange-poster: #f28c28;
+  --c-yellow: #ffd23f;
+  --c-sun: #ffc800;
+  --c-rust: #b5461f;
+  --c-red-emploi: #8a2a20;
+  --c-pink-a2: #b4317a;
+  --c-teal-a1: #0fa3a3;
+
+  /* Fonds */
+  --c-white: #ffffff;
+  --c-cream: #f6f1e8;
+  --c-paper: #fbf8f2;
+  --c-line: #e4dcce;
+  --c-line-soft: #efe7da;
+
+  /* Niveaux (page Repères) */
+  --lvl-avant: #7c8bb8;
+  --lvl-a11: #4d63a8;
+  --lvl-a1: #1e306f;
+  --lvl-a2: #135a5e;
+  --lvl-b1: #0c3a3f;
+  --lvl-b2: #ff7f57;
+
+  /* Bandeaux des rubriques : dégradé du coin haut gauche vers le bas droit */
+  --band-apprendre: linear-gradient(160deg, #24397f 0%, #1f316e 100%);
+  --band-examens: linear-gradient(160deg, #145b5f 0%, #114f54 100%);
+  --band-outils: linear-gradient(160deg, #1c6b6a 0%, #175e5e 100%);
+  --band-numerique: linear-gradient(160deg, #41349a 0%, #2d2572 100%);
+  --band-ecole: linear-gradient(160deg, #1f5fa8 0%, #164780 100%);
+  --band-emploi: linear-gradient(160deg, #b23f2c 0%, #8b2a20 100%);
+
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+
+  /* Mise en page fluide : le contenu suit la largeur de l'écran jusqu’à 1600 px. */
+  --page-max: 1600px;
+  --gutter: clamp(16px, 4vw, 72px);
+  /* Largeur de lecture confortable pour les paragraphes longs. */
+  --measure: 72ch;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow-cover: 0 2px 4px rgb(12 30 60 / 0.12), 0 10px 24px rgb(12 30 60 / 0.16);
+}

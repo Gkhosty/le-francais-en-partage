@@ -1,0 +1,87 @@
+[
+  { "id": "illettrisme-1", "title": "Mon année pour lire et écrire · Cahier 1 · Trimestre 1", "pages": 88, "file": "03-illettrisme/Illettrisme_Cahier_1_Trimestre_1_bleu.pdf", "cover": { "booklet": 58 } },
+  { "id": "illettrisme-2", "title": "Mon année pour lire et écrire · Cahier 2 · Trimestre 2", "pages": 88, "file": "03-illettrisme/Illettrisme_Cahier_2_Trimestre_2_rouge.pdf", "cover": { "booklet": 60 } },
+  { "id": "illettrisme-3", "title": "Mon année pour lire et écrire · Cahier 3 · Trimestre 3", "pages": 88, "file": "03-illettrisme/Illettrisme_Cahier_3_Trimestre_3_violet.pdf", "cover": { "booklet": 62 } },
+  { "id": "illettrisme-4", "title": "Mon année pour lire et écrire · Cahier 4 · Trimestre 4", "pages": 88, "file": "03-illettrisme/Illettrisme_Cahier_4_Trimestre_4_vert.pdf", "cover": { "booklet": 64 } },
+
+  { "id": "alpha-1", "title": "Entrer dans l'écrit · Cahier 1 · Je prends le stylo", "pages": 92, "file": null, "cover": { "booklet": 66 } },
+  { "id": "alpha-2", "title": "Entrer dans l'écrit · Cahier 2 · Je lis mes premiers mots", "pages": 92, "file": null, "cover": { "booklet": 68 } },
+  { "id": "alpha-3", "title": "Entrer dans l'écrit · Cahier 3 · J'écris des phrases", "pages": 92, "file": null, "cover": { "booklet": 70 } },
+  { "id": "alpha-4", "title": "Entrer dans l'écrit · Cahier 4 · J'écris pour ma vie", "pages": 92, "file": null, "cover": { "booklet": 72 } },
+  { "id": "alpha-entrainement", "title": "Entrer dans l'écrit · Mon cahier d'entraînement", "pages": 64, "file": null, "cover": { "booklet": 74 } },
+
+  { "id": "a11-1", "title": "FLE A1.1 · Livret 1 · Chez moi, mon quartier", "pages": 80, "file": "04-fle-a1-1/Livret_autonomie_FLE_A1.1_n1_Chez_moi_mon_quartier.pdf", "cover": { "booklet": 76 } },
+  { "id": "a11-2", "title": "FLE A1.1 · Livret 2 · Faire les courses et manger", "pages": 80, "file": "04-fle-a1-1/Livret_autonomie_FLE_A1.1_n2_Faire_les_courses_et_manger.pdf", "cover": { "booklet": 78 } },
+  { "id": "a11-3", "title": "FLE A1.1 · Livret 3 · Ma famille et l'école", "pages": 80, "file": "04-fle-a1-1/Livret_autonomie_FLE_A1.1_n3_Ma_famille_et_l_ecole.pdf", "cover": { "booklet": 80 } },
+  { "id": "a11-4", "title": "FLE A1.1 · Livret 4 · Communiquer et sortir", "pages": 80, "file": "04-fle-a1-1/Livret_autonomie_FLE_A1.1_n4_Communiquer_et_sortir.pdf", "cover": { "booklet": 82 } },
+
+  { "id": "a1-1", "title": "FLE A1 · Module 1 · Je me présente", "pages": 92, "file": "05-fle-a1/Livret_autonomie_FLE_A1_Module1.pdf", "cover": { "booklet": 84 } },
+  { "id": "a1-2", "title": "FLE A1 · Module 2 · Le temps et la vie quotidienne", "pages": 92, "file": "05-fle-a1/Livret_autonomie_FLE_A1_Module2.pdf", "cover": { "booklet": 86 } },
+  { "id": "a1-3", "title": "FLE A1 · Module 3 · Santé et soins", "pages": 80, "file": "05-fle-a1/Livret_autonomie_FLE_A1_Module3.pdf", "cover": { "booklet": 88 } },
+  { "id": "a1-4", "title": "FLE A1 · Module 4 · Citoyenneté, mobilité et emploi", "pages": 92, "file": "05-fle-a1/Livret_autonomie_FLE_A1_Module4.pdf", "cover": { "booklet": 90 } },
+
+  { "id": "a2-1", "title": "FLE A2 · Module 1 · Raconter et se situer dans le temps", "pages": 92, "file": "06-fle-a2/Livret_autonomie_FLE_A2_Module1.pdf", "cover": { "booklet": 92 } },
+  { "id": "a2-2", "title": "FLE A2 · Module 2 · Logement, consommation et budget", "pages": 92, "file": "06-fle-a2/Livret_autonomie_FLE_A2_Module2.pdf", "cover": { "booklet": 94 } },
+  { "id": "a2-3", "title": "FLE A2 · Module 3 · Santé, école et démarches", "pages": 93, "file": "06-fle-a2/Livret_autonomie_FLE_A2_Module3.pdf", "cover": { "booklet": 96 } },
+  { "id": "a2-4", "title": "FLE A2 · Module 4 · Emploi, formation et vie citoyenne", "pages": 93, "file": "06-fle-a2/Livret_autonomie_FLE_A2_Module4.pdf", "cover": { "booklet": 98 } },
+
+  { "id": "b1-1", "title": "FLE B1 · Cahier 1 · Raconter, expliquer, donner son avis", "pages": 96, "file": "07-fle-b1/Livret_autonomie_FLE_B1_Module1.pdf", "cover": { "booklet": 100 } },
+  { "id": "b1-2", "title": "FLE B1 · Cahier 2 · Vie quotidienne et consommation", "pages": 96, "file": "07-fle-b1/Livret_autonomie_FLE_B1_Module2.pdf", "cover": { "booklet": 102 } },
+  { "id": "b1-3", "title": "FLE B1 · Cahier 3 · Santé, école et démarches", "pages": 96, "file": "07-fle-b1/Livret_autonomie_FLE_B1_Module3.pdf", "cover": { "booklet": 104 } },
+  { "id": "b1-4", "title": "FLE B1 · Cahier 4 · Travail, formation et citoyenneté", "pages": 96, "file": "07-fle-b1/Livret_autonomie_FLE_B1_Module4.pdf", "cover": { "booklet": 106 } },
+
+  { "id": "b2-1", "title": "FLE B2 · Cahier 1 · Argumenter et débattre", "pages": 96, "file": "08-fle-b2/Livret_autonomie_FLE_B2_Module1.pdf", "cover": { "booklet": 108 } },
+  { "id": "b2-2", "title": "FLE B2 · Cahier 2 · Société, médias et environnement", "pages": 96, "file": "08-fle-b2/Livret_autonomie_FLE_B2_Module2.pdf", "cover": { "booklet": 110 } },
+  { "id": "b2-3", "title": "FLE B2 · Cahier 3 · Vie professionnelle et compétences", "pages": 96, "file": "08-fle-b2/Livret_autonomie_FLE_B2_Module3.pdf", "cover": { "booklet": 112 } },
+  { "id": "b2-4", "title": "FLE B2 · Cahier 4 · Culture, droits et citoyenneté", "pages": 96, "file": "08-fle-b2/Livret_autonomie_FLE_B2_Module4.pdf", "cover": { "booklet": 114 } },
+
+  { "id": "dilf-1", "title": "Objectif DILF · Cahier 1 · Comprendre l'oral", "pages": 48, "file": "09-dilf/DILF_Cahier_1_Comprendre_l_oral.pdf", "cover": { "booklet": 116 } },
+  { "id": "dilf-2", "title": "Objectif DILF · Cahier 2 · Comprendre les écrits", "pages": 48, "file": "09-dilf/DILF_Cahier_2_Comprendre_les_ecrits.pdf", "cover": { "booklet": 118 } },
+  { "id": "dilf-3", "title": "Objectif DILF · Cahier 3 · Écrire", "pages": 48, "file": "09-dilf/DILF_Cahier_3_Ecrire.pdf", "cover": { "booklet": 120 } },
+  { "id": "dilf-4", "title": "Objectif DILF · Cahier 4 · Parler", "pages": 48, "file": "09-dilf/DILF_Cahier_4_Parler.pdf", "cover": { "booklet": 122 } },
+  { "id": "dilf-info", "title": "Le DILF, mon premier diplôme · Livret d'information", "pages": 32, "file": "09-dilf/Livret_DILF_information_IDF.pdf", "cover": { "booklet": 124 } },
+
+  { "id": "delfa1-1", "title": "Objectif DELF A1 · Cahier 1 · Moi et les autres", "pages": 96, "file": "10-delf-a1/Cahier_preparation_DELF_A1_Module1.pdf", "cover": { "booklet": 126 } },
+  { "id": "delfa1-2", "title": "Objectif DELF A1 · Cahier 2 · Mon logement et ma ville", "pages": 96, "file": "10-delf-a1/Cahier_preparation_DELF_A1_Module2.pdf", "cover": { "booklet": 128 } },
+  { "id": "delfa1-3", "title": "Objectif DELF A1 · Cahier 3 · Courses, repas et santé", "pages": 96, "file": "10-delf-a1/Cahier_preparation_DELF_A1_Module3.pdf", "cover": { "booklet": 130 } },
+  { "id": "delfa1-4", "title": "Objectif DELF A1 · Cahier 4 · Travail, loisirs et démarches", "pages": 96, "file": "10-delf-a1/Cahier_preparation_DELF_A1_Module4.pdf", "cover": { "booklet": 132 } },
+
+  { "id": "delfa2-1", "title": "Objectif DELF A2 · Cahier 1 · Comprendre l'oral", "pages": 48, "file": "11-delf-a2/DELF_A2_Cahier_1_Comprendre_l_oral.pdf", "cover": { "booklet": 134 } },
+  { "id": "delfa2-2", "title": "Objectif DELF A2 · Cahier 2 · Comprendre les écrits", "pages": 48, "file": "11-delf-a2/DELF_A2_Cahier_2_Comprendre_les_ecrits.pdf", "cover": { "booklet": 136 } },
+  { "id": "delfa2-3", "title": "Objectif DELF A2 · Cahier 3 · Écrire", "pages": 48, "file": "11-delf-a2/DELF_A2_Cahier_3_Ecrire.pdf", "cover": { "booklet": 138 } },
+  { "id": "delfa2-4", "title": "Objectif DELF A2 · Cahier 4 · Parler", "pages": 48, "file": "11-delf-a2/DELF_A2_Cahier_4_Parler.pdf", "cover": { "booklet": 140 } },
+  { "id": "delfa2-info", "title": "DELF A2 et examen civique · Livret d'information", "pages": 32, "file": "11-delf-a2/Livret_DELF_A2_et_examen_civique_IDF.pdf", "cover": { "booklet": 142 } },
+
+  { "id": "civique", "title": "Réussir le test civique · Livret de révision", "pages": 92, "file": "12-test-civique/Livret_test_civique_A2_complet.pdf", "cover": { "booklet": 144 } },
+
+  { "id": "repertoire-idf", "title": "Où apprendre le français en Île-de-France ? · Guide pratique", "pages": 40, "file": "02-repertoire-idf/Repertoire_apprendre_francais_IDF_2026.pdf", "cover": { "pdf": true } },
+  { "id": "exigences", "title": "Exigences de langue et examen civique · Fiche d'information", "pages": 4, "file": "12-test-civique/Fiche_Exigences_linguistiques_civiques.pdf", "cover": { "pdf": true } },
+  { "id": "lexique-cuisine", "title": "Commis de cuisine, option pâtisserie · Lexique métier", "pages": 44, "file": "19-lexiques-metiers/Lexique_commis_de_cuisine_op_Patisserie.pdf", "cover": { "pdf": true } },
+  { "id": "lexique-cyclo", "title": "Cyclo-logisticien·ne · Lexique métier", "pages": 28, "file": "19-lexiques-metiers/Lexique_Cyclo-Logisticien.pdf", "cover": { "pdf": true } },
+
+  { "id": "prediagnostic", "title": "Pré-diagnostic oral, écrit, lecture · Outil de repérage", "pages": 8, "file": "01-pre-diagnostic/Pre_diagnostic_oral_ecrit_lecture.pdf", "cover": { "pdf": true } },
+  { "id": "jouer", "title": "JOUER • Théâtre et français parlé · Méthode FLE A1", "pages": 102, "file": "20-idees-pedagogiques/Jouer_Laurent_Collomb.pdf", "cover": { "pdf": true } },
+  { "id": "missions", "title": "100 missions hors des murs · Boîte pédagogique", "pages": 128, "file": "20-idees-pedagogiques/Boite_pedagogique_100_missions_hors_les_murs.pdf", "cover": { "pdf": true } },
+  { "id": "inclusive", "title": "Boîte à idées pour former · Pédagogie inclusive", "pages": 204, "file": "20-idees-pedagogiques/Pedagogie_inclusive_en_FLE_boite_a_idees.pdf", "cover": { "pdf": true } },
+
+  { "id": "mon-ordinateur", "title": "Mon ordinateur au quotidien · Notice pas à pas", "pages": 52, "file": null, "cover": { "crop": [19, 69, 458, 212, 682], "erase": [80, 184, 143, 215] } },
+  { "id": "frello", "title": "Frello pas à pas · Livret multilingue A1", "pages": 28, "file": "13-frello/Frello_pas_a_pas_A1.pdf", "cover": { "pdf": true } },
+  { "id": "clic-par-clic", "title": "Clic par clic : les démarches numériques du quotidien · Cahier d'activités A1", "pages": 48, "file": "14-numerique/Clic_par_clic_demarches_numeriques_A1.pdf", "cover": { "pdf": true } },
+
+  { "id": "ia-stagiaire", "title": "Comprendre et utiliser l'IA · Livret du stagiaire", "pages": 32, "file": null, "cover": { "booklet": 156, "badgeInImage": true } },
+  { "id": "ia-reference", "title": "Cours : comprendre et utiliser l'IA · Livret de référence", "pages": 32, "file": "15-intelligence-artificielle/Livret_Intelligence_Artificielle_A1_A2_COURS.pdf", "cover": { "booklet": 157, "badgeInImage": true } },
+  { "id": "ia-tome1", "title": "L'IA au quotidien · Tome 1 · Le manuel pratique", "pages": 24, "file": "15-intelligence-artificielle/L-IA_au_quotidien_Tome1_Manuel_pratique.pdf", "cover": { "booklet": 158, "badgeInImage": true } },
+  { "id": "ia-tome2", "title": "L'IA au quotidien · Tome 2 · Fiches 1 à 43 · Logement, santé, papiers, travail", "pages": 92, "file": "15-intelligence-artificielle/L-IA_au_quotidien_Tome2_Fiches_1-43.pdf", "cover": { "booklet": 159, "badgeInImage": true } },
+  { "id": "ia-tome3", "title": "L'IA au quotidien · Tome 3 · Fiches 44 à 90 · Courses, banque, droits, urgences", "pages": 100, "file": "15-intelligence-artificielle/L-IA_au_quotidien_Tome3_Fiches_44-90.pdf", "cover": { "booklet": 160, "badgeInImage": true } },
+  { "id": "ia-textes", "title": "L'IA au quotidien · Accompagnement · Les textes à lire à voix haute", "pages": 48, "file": "15-intelligence-artificielle/L-IA_au_quotidien_Accompagnement_textes_a_lire.pdf", "cover": { "booklet": 161, "badgeInImage": true } },
+
+  { "id": "ecole-guide", "title": "Comprendre l'école · Livret 1 · Le guide", "pages": 44, "file": "16-comprendre-l-ecole/Livret1_Comprendre_l_ecole_44p-1.pdf", "cover": { "booklet": 164 } },
+  { "id": "ecole-carnet", "title": "Mon carnet de bord · Livret 2 · Le carnet de bord", "pages": 24, "file": "16-comprendre-l-ecole/Livret2_Mon_carnet_de_bord_24p.pdf", "cover": { "booklet": 167 } },
+
+  { "id": "travail-a1-ateliers", "title": "Au travail ! A1 · Livret 1 · Les ateliers", "pages": 48, "file": "17-emploi-a1/Au_travail_A1_Livret1_Les_ateliers_ESC-1.pdf", "cover": { "booklet": 183 } },
+  { "id": "travail-a1-outils", "title": "Au travail ! A1 · Livret 2 · La boîte à outils", "pages": 132, "file": "17-emploi-a1/Au_travail_A1_Livret2_Boite_a_outils_ESC.pdf", "cover": { "booklet": 186 } },
+  { "id": "travail-a1-carnet", "title": "Au travail ! A1 · Livret 3 · Mon carnet", "pages": 40, "file": "17-emploi-a1/Au_travail_A1_Livret3_Mon_carnet_ESC-1.pdf", "cover": { "booklet": 189 } },
+  { "id": "travail-a2-ateliers", "title": "Au travail ! A2 · Livret 1 · Les ateliers", "pages": 52, "file": "18-emploi-a2/Au_travail_A2_Livret1_Les_ateliers_ESC.pdf", "cover": { "booklet": 192 } },
+  { "id": "travail-a2-outils", "title": "Au travail ! A2 · Livret 2 · La boîte à outils", "pages": 132, "file": "18-emploi-a2/Au_travail_A2_Livret2_Boite_a_outils_ESC.pdf", "cover": { "booklet": 195 } },
+  { "id": "travail-a2-carnet", "title": "Au travail ! A2 · Livret 3 · Mon carnet", "pages": 40, "file": "18-emploi-a2/Au_travail_A2_Livret3_Mon_carnet_ESC.pdf", "cover": { "booklet": 198 } }
+]
