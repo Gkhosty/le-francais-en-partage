@@ -1,0 +1,32 @@
+{
+  "name": "le-francais-en-partage-admin",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Espace d'administration (/admin) et API Cloudflare Pages Functions",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json && tsc -p ../functions/tsconfig.json",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.2.5",
+    "qrcode-generator": "2.0.4",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-router-dom": "7.6.2"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.6",
+    "@types/react-dom": "19.1.5",
+    "@vitejs/plugin-react": "4.5.1",
+    "typescript": "5.8.3",
+    "vite": "6.3.5",
+    "vitest": "3.2.1"
+  }
+}
