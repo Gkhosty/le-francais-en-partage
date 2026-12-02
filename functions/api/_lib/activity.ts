@@ -23,7 +23,7 @@ export interface ActivityFilters {
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** « AAAA-MM-JJ » en heure de Paris → horodatage (ms). end = fin de journée incluse. */
-function parseDay(value: string | null, end: boolean): number | null {
+export function parseDay(value: string | null, end: boolean): number | null {
   if (!value) return null;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new HttpError(400, 'invalid_input', 'Date invalide (format AAAA-MM-JJ).');
   const utc = Date.parse(`${value}T00:00:00Z`);

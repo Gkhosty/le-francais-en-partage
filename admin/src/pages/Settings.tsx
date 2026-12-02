@@ -52,8 +52,8 @@ export function SettingsPage() {
           <Card title="Conservation des données (RGPD)">
             <form className="form" onSubmit={save}>
               <Field
-                label="Durée de conservation de l'historique (mois)"
-                hint="Entre 1 et 36 mois. Au-delà, les entrées sont supprimées automatiquement. 13 mois par défaut."
+                label="Durée de conservation de l'historique et des statistiques (mois)"
+                hint="Entre 1 et 36 mois. Au-delà, les données sont supprimées automatiquement. 13 mois par défaut."
               >
                 <input className="input" type="number" min={1} max={36} step={1} value={months} onChange={(e) => setMonths(e.target.value)} />
               </Field>

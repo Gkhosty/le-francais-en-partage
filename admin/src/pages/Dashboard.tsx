@@ -4,6 +4,7 @@ import { api, errorMessage, type ActivityItem } from '../lib/api';
 import { documents, folders, missingDocuments } from '../lib/catalog';
 import { formatDateTime, formatDetails } from '../lib/format';
 import { useSession } from '../lib/session';
+import { fetchStats, nf, presetPeriod, type StatsOverview } from '../lib/stats';
 import { Alert, Badge, Card, PageHeader, Spinner, Stat } from '../components/ui';
 
 interface DashboardData {
@@ -11,17 +12,21 @@ interface DashboardData {
   connectedAccounts: number;
   failedLogins24h: number | null;
   recentActivity: ActivityItem[];
-  statistics: { collecting: boolean };
 }
 
 export function DashboardPage() {
   const { state, can } = useSession();
   const [data, setData] = useState<DashboardData | null>(null);
   const [error, setError] = useState('');
+  const [stats, setStats] = useState<StatsOverview | null>(null);
 
   useEffect(() => {
     api<DashboardData>('/dashboard').then(setData, (err) => setError(errorMessage(err)));
   }, []);
+
+  useEffect(() => {
+    if (can('stats.read')) fetchStats(presetPeriod(30)).then(setStats, () => setStats(null));
+  }, [can]);
 
   const name = state.status === 'authenticated' ? state.me.user.displayName : '';
   const available = documents.length - missingDocuments().length;
@@ -42,17 +47,34 @@ export function DashboardPage() {
       )}
 
       <div className="grid grid--two">
-        <Card title="Statistiques de fréquentation">
-          <p>
-            <Badge tone="warning">Collecte non active</Badge>
-          </p>
-          <p>
-            Le site public ne mesure encore aucune consultation. La collecte démarrera avec le lot 2 : aucune donnée antérieure ne sera
-            estimée ni reconstituée.
-          </p>
+        <Card title="Fréquentation · 30 derniers jours">
+          {!stats ? (
+            <p className="muted">{can('stats.read') ? 'Chargement…' : 'Réservé aux rôles ayant accès aux statistiques.'}</p>
+          ) : stats.collectingSince === null ? (
+            <p>
+              <Badge tone="warning">Aucune donnée</Badge> La collecte est active, mais aucune consultation n'a encore été enregistrée.
+            </p>
+          ) : (
+            <>
+              <ul className="kv">
+                <li>
+                  <span>PDF servis</span>
+                  <strong>{nf.format(stats.totals.count)}</strong>
+                </li>
+                <li>
+                  <span>Pages vues</span>
+                  <strong>{nf.format(stats.requested.pageViews)}</strong>
+                </li>
+                <li>
+                  <span>Document le plus consulté</span>
+                  <strong>{stats.documents[0]?.title ?? '—'}</strong>
+                </li>
+              </ul>
+            </>
+          )}
           {can('stats.read') && (
             <Link className="link" to="/statistiques">
-              Ce qui sera mesuré
+              Voir les statistiques
             </Link>
           )}
         </Card>

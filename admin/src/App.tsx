@@ -8,7 +8,8 @@ import { ActivityPage } from './pages/Activity';
 import { EnrollPage, ForcePasswordPage, LoginPage, MfaPage, SetupPage } from './pages/auth';
 import { DocumentsPage, FoldersPage } from './pages/Catalog';
 import { DashboardPage } from './pages/Dashboard';
-import { ReportsPage, StatisticsPage } from './pages/Planned';
+import { ReportsPage } from './pages/Reports';
+import { StatisticsPage } from './pages/Statistics';
 import { SettingsPage } from './pages/Settings';
 import { UsersPage } from './pages/Users';
 

@@ -34,5 +34,6 @@ export function missingDocuments(): CatalogDocument[] {
 }
 
 export function pdfHref(file: string): string {
-  return `/docs/${file.split('/').map(encodeURIComponent).join('/')}`;
+  // ?src=admin : les ouvertures depuis l'administration ne sont pas comptées dans les statistiques.
+  return `/docs/${file.split('/').map(encodeURIComponent).join('/')}?src=admin`;
 }

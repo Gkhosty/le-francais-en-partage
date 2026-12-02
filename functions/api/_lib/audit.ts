@@ -20,7 +20,8 @@ export type ActivityAction =
   | 'user.totp_reset'
   | 'user.deleted'
   | 'settings.updated'
-  | 'activity.exported';
+  | 'activity.exported'
+  | 'stats.exported';
 
 export const ACTIVITY_LABELS: Record<ActivityAction, string> = {
   'setup.completed': 'Installation : premier administrateur créé',
@@ -41,6 +42,7 @@ export const ACTIVITY_LABELS: Record<ActivityAction, string> = {
   'user.deleted': 'Compte supprimé',
   'settings.updated': 'Paramètres modifiés',
   'activity.exported': 'Historique exporté',
+  'stats.exported': 'Statistiques exportées',
 };
 
 interface Actor {
@@ -61,7 +63,7 @@ export async function logActivity(
     .run();
 }
 
-/** Supprime l'historique et les données techniques plus anciens que la durée de conservation. */
+/** Supprime l'historique, les statistiques et les données techniques plus anciens que la durée de conservation. */
 export async function purgeExpired(db: D1Database): Promise<void> {
   const setting = await db.prepare("SELECT value FROM settings WHERE key = 'activity_retention_months'").first<{ value: string }>();
   const months = Math.min(Math.max(Number(setting?.value) || 13, 1), 36);
@@ -70,6 +72,8 @@ export async function purgeExpired(db: D1Database): Promise<void> {
   const time = now();
   await db.batch([
     db.prepare('DELETE FROM activity WHERE at < ?').bind(cutoff.getTime()),
+    db.prepare('DELETE FROM pdf_events WHERE at < ?').bind(cutoff.getTime()),
+    db.prepare('DELETE FROM click_events WHERE at < ?').bind(cutoff.getTime()),
     db.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(time),
     db.prepare('DELETE FROM login_attempts WHERE locked_until < ? AND updated_at < ?').bind(time, time - 24 * 60 * 60 * 1000),
   ]);

@@ -1,6 +1,5 @@
 /**
- * Tableau de bord : uniquement des données réellement enregistrées.
- * Les statistiques de fréquentation ne sont pas encore collectées (lot 2) : elles sont signalées comme absentes.
+ * Tableau de bord : uniquement des données réellement enregistrées (les statistiques viennent de /stats).
  */
 import { presentActivity, type ActivityRow } from '../_lib/activity';
 import { permissionsOf, requireAuth } from '../_lib/auth';
@@ -34,6 +33,5 @@ export const onRequestGet: PagesFunction = async ({ env, data }) => {
     connectedAccounts: sessions?.n ?? 0,
     failedLogins24h,
     recentActivity,
-    statistics: { collecting: false },
   });
 };

@@ -7,11 +7,45 @@ L'administration est une application distincte du site public, ajoutée sans mod
 | Interface (React + TypeScript, Vite) | `admin/`, construite dans `dist/admin/` |
 | API sécurisée (Cloudflare Pages Functions) | `functions/api/admin/` |
 | Service de l'interface sous `/admin/…` | `functions/admin/[[path]].ts` |
-| Schéma de la base (Cloudflare D1) | `migrations/0001_init.sql` |
+| Schéma de la base (Cloudflare D1) | `migrations/0001_init.sql`, `migrations/0002_statistics.sql` |
+| Mesure des PDF servis | `functions/docs/[[path]].ts` |
+| Réception des clics et pages vues | `functions/api/track.ts` (appelé par `src/lib/track.ts`) |
 | Script de secours (mot de passe) | `admin/scripts/reset-password.mjs` |
 
-Les fonctions ne s'exécutent que sur `/admin/*` et `/api/admin/*` : toutes les autres adresses (pages du livret, `/docs/…`)
-restent servies en statique, exactement comme avant.
+Les fonctions ne s'exécutent que sur `/admin/*`, `/api/*` et `/docs/*`. Les pages du livret, les images et le code
+du site restent servis en statique, exactement comme avant. Les PDF sont servis à l'identique (mêmes fichiers, mêmes
+en-têtes de sécurité) : seul l'en-tête de cache change (voir « Statistiques »).
+
+### Modifications du site public (autorisées pour le lot 2)
+
+| Fichier | Changement | Effet visible |
+| --- | --- | --- |
+| `src/lib/track.ts` (nouveau) | Envoi d'un signal en arrière-plan (`navigator.sendBeacon`), sans cookie | Aucun |
+| `src/components/DocActions.tsx` | Signal au clic sur Consulter, Ouvrir le PDF, Imprimer, Télécharger | Aucun : mêmes balises, mêmes classes |
+| `src/components/Layout.tsx` | Signal à chaque page affichée | Aucun |
+
+Le rendu a été comparé au pixel près avant et après, sur 9 pages, en version ordinateur, tablette et téléphone : identique.
+
+## Statistiques
+
+| Donnée | Nature | Source |
+| --- | --- | --- |
+| PDF servis, par type (impression ordinateur, téléchargement, onglet, lecture dans la fiche) | **Mesuré** | Le serveur, à chaque envoi d'un PDF ; type déduit de l'en-tête `Sec-Fetch-Dest` du navigateur |
+| Clics sur Consulter, Ouvrir le PDF, Imprimer, Télécharger | **Demandé** | Signal du navigateur ; un clic sur Imprimer ne prouve pas l'impression |
+| Pages du livret vues | Signal du navigateur | Un bloqueur de publicité peut l'empêcher |
+| Demandes d'envoi par e-mail | Non mesurable | La fonction n'existe pas sur le site |
+
+- **Cache des PDF** : `Cache-Control: no-cache` remplace le cache d'un jour. Le navigateur garde le fichier mais vérifie
+  auprès du serveur à chaque ouverture (réponse 304, sans retéléchargement) : chaque ouverture est comptée et un PDF remplacé
+  est visible immédiatement.
+- **Robots** exclus (identifiés par leur navigateur déclaré). **Ouvertures depuis l'administration** non comptées (`?src=admin`).
+- **Visiteurs uniques** : empreinte HMAC(poivre, jour, adresse, navigateur), différente chaque jour. Aucune adresse IP,
+  aucun cookie : un visiteur n'est reconnaissable que le temps d'une journée. Les exports ne contiennent pas cette empreinte.
+- **Protection contre le gonflage** : `/api/track` n'accepte que des documents et pages existants, venant du site lui-même,
+  et au plus 300 signaux par visiteur et par jour.
+- **Conservation** : même durée que l'historique (13 mois par défaut), purge automatique.
+- Ces conditions correspondent à l'exemption de consentement de la CNIL pour la mesure d'audience : aucun bandeau n'est
+  nécessaire. Une mention d'information dans une page « Données personnelles » reste recommandée (le site n'en a pas).
 
 ## Sécurité
 
@@ -42,7 +76,9 @@ pouvoir se connecter sur une version de test.
 npx wrangler@4 d1 create lfp-admin
 npx wrangler@4 d1 create lfp-admin-preview
 npx wrangler@4 d1 execute lfp-admin --remote --file migrations/0001_init.sql
+npx wrangler@4 d1 execute lfp-admin --remote --file migrations/0002_statistics.sql
 npx wrangler@4 d1 execute lfp-admin-preview --remote --file migrations/0001_init.sql
+npx wrangler@4 d1 execute lfp-admin-preview --remote --file migrations/0002_statistics.sql
 ```
 
 Tableau de bord Cloudflare → **Workers & Pages** → projet `le-francais-en-partage` → **Settings** → **Bindings** →
@@ -121,5 +157,10 @@ Les tests de l'administration portent le suffixe `.admin-test.ts` : le `npm test
 - **Offre gratuite Workers** : 10 ms de calcul par requête. Le hachage du mot de passe (connexion, changement de mot de passe,
   création de compte) peut dépasser cette limite. Si la connexion échoue avec une erreur 1102 ou 503, passez à l'offre
   Workers Paid (5 $ par mois) : ne réduisez pas le nombre d'itérations.
-- **Statistiques de fréquentation** : non collectées à ce stade (lot 2). Aucun chiffre n'est estimé.
+- **Quotas de l'offre gratuite** : chaque PDF servi, chaque page vue et chaque clic déclenche une fonction (100 000 par jour
+  inclus) et une écriture en base D1 (100 000 par jour incluses). Les PDF passant désormais par une fonction, **un dépassement
+  du quota de fonctions pourrait bloquer l'accès aux PDF jusqu'au lendemain**. Surveillez l'usage dans le tableau de bord
+  Cloudflare (Workers & Pages → Metrics) ; si l'audience approche de ce seuil, passez à l'offre Workers Paid (5 $ par mois,
+  10 millions de requêtes incluses).
+- **Statistiques** : elles commencent le jour de la mise en service ; aucune donnée antérieure n'existe ni n'est estimée.
 - **Gestion des PDF** : lecture seule à ce stade (lot 3).
