@@ -21,7 +21,11 @@ export type ActivityAction =
   | 'user.deleted'
   | 'settings.updated'
   | 'activity.exported'
-  | 'stats.exported';
+  | 'stats.exported'
+  | 'document.pdf_added'
+  | 'document.pdf_replaced'
+  | 'document.pdf_removed'
+  | 'document.pages_updated';
 
 export const ACTIVITY_LABELS: Record<ActivityAction, string> = {
   'setup.completed': 'Installation : premier administrateur créé',
@@ -43,6 +47,10 @@ export const ACTIVITY_LABELS: Record<ActivityAction, string> = {
   'settings.updated': 'Paramètres modifiés',
   'activity.exported': 'Historique exporté',
   'stats.exported': 'Statistiques exportées',
+  'document.pdf_added': 'PDF ajouté',
+  'document.pdf_replaced': 'PDF remplacé',
+  'document.pdf_removed': 'PDF retiré',
+  'document.pages_updated': 'Nombre de pages modifié',
 };
 
 interface Actor {
@@ -77,4 +85,10 @@ export async function purgeExpired(db: D1Database): Promise<void> {
     db.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(time),
     db.prepare('DELETE FROM login_attempts WHERE locked_until < ? AND updated_at < ?').bind(time, time - 24 * 60 * 60 * 1000),
   ]);
+  // À part : tant que la migration 0003 n'est pas appliquée, la table n'existe pas et cela ne doit pas bloquer le reste.
+  await db
+    .prepare('DELETE FROM publications WHERE at < ?')
+    .bind(cutoff.getTime())
+    .run()
+    .catch(() => undefined);
 }

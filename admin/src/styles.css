@@ -425,13 +425,6 @@ code {
   gap: 10px;
 }
 
-.planned {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  align-items: flex-start;
-}
-
 /* ---------- Boutons et liens ---------- */
 
 .btn {
@@ -1124,4 +1117,41 @@ code {
 
 .kv code {
   white-space: nowrap;
+}
+
+/* ---------- Gestion des PDF ---------- */
+
+.row--panel td,
+.table tbody tr.row--panel:hover {
+  background: var(--bg);
+}
+
+.doc-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 4px 0;
+}
+
+.doc-editor__block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.doc-editor__title {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.doc-editor__block .muted {
+  margin: 0;
+}
+
+.input--narrow {
+  width: 7rem;
 }

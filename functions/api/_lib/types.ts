@@ -25,6 +25,14 @@ export interface Env {
   PASSWORD_PEPPER?: string;
   /** Code à usage unique pour créer le premier compte administrateur. */
   ADMIN_SETUP_TOKEN?: string;
+  /** Jeton GitHub (fine-grained, ce dépôt seulement : Contents en écriture, Actions en lecture) pour publier les PDF. */
+  GITHUB_CONTENT_TOKEN?: string;
+  /** Dépôt « propriétaire/nom » où publier. */
+  GITHUB_REPO?: string;
+  /** Branche publiée (par défaut main, c'est-à-dire la production). */
+  GITHUB_BRANCH?: string;
+  /** Adresse de l'API GitHub (tests locaux uniquement). */
+  GITHUB_API_URL?: string;
 }
 
 export type Role = 'admin' | 'editeur' | 'lecteur';

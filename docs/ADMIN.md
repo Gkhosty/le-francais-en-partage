@@ -7,7 +7,8 @@ L'administration est une application distincte du site public, ajoutée sans mod
 | Interface (React + TypeScript, Vite) | `admin/`, construite dans `dist/admin/` |
 | API sécurisée (Cloudflare Pages Functions) | `functions/api/admin/` |
 | Service de l'interface sous `/admin/…` | `functions/admin/[[path]].ts` |
-| Schéma de la base (Cloudflare D1) | `migrations/0001_init.sql`, `migrations/0002_statistics.sql` |
+| Schéma de la base (Cloudflare D1) | `migrations/0001_init.sql`, `migrations/0002_statistics.sql`, `migrations/0003_publications.sql` |
+| Gestion des PDF (publication dans le dépôt) | `functions/api/admin/documents/`, `functions/api/_lib/github.ts` |
 | Mesure des PDF servis | `functions/docs/[[path]].ts` |
 | Réception des clics et pages vues | `functions/api/track.ts` (appelé par `src/lib/track.ts`) |
 | Script de secours (mot de passe) | `admin/scripts/reset-password.mjs` |
@@ -25,6 +26,31 @@ en-têtes de sécurité) : seul l'en-tête de cache change (voir « Statistiques
 | `src/components/Layout.tsx` | Signal à chaque page affichée | Aucun |
 
 Le rendu a été comparé au pixel près avant et après, sur 9 pages, en version ordinateur, tablette et téléphone : identique.
+
+## Gestion des PDF
+
+Périmètre : les 69 documents présentés dans le livret. Aucun document nouveau n'est créé et aucun texte, aucune page ni
+aucune couverture du site public n'est modifié depuis l'administration. Quatre opérations, réservées aux rôles
+Administrateur et Éditeur :
+
+| Opération | Effet dans le dépôt | Effet sur le site public |
+| --- | --- | --- |
+| Remplacer le PDF | Nouveau contenu au même chemin `public/docs/…` | Même adresse, même fiche, nouveau fichier |
+| Fournir le PDF d'un document « non disponible » | Fichier ajouté (dossier existant ou nouveau), champ `file` renseigné dans `src/data/documents.json` | Le document devient consultable |
+| Retirer le PDF | Fichier supprimé, `file` remis à `null` | Le document s'affiche « non disponible », comme aujourd'hui pour les 7 non fournis |
+| Corriger le nombre de pages | Champ `pages` du document | Nombre affiché sur la fiche |
+
+Chaque opération crée **un seul commit** au-dessus de la branche publiée, sans jamais réécrire l'historique
+(publication refusée si la branche a bougé, puis nouvel essai sur l'état à jour). Dans `src/data/documents.json`, seule la
+ligne du document concerné change. La CI existante vérifie ensuite le site (types, tests dont le contrôle de chaque PDF,
+build) et ne met en ligne que si tout passe ; l'administration affiche l'état de cette mise en ligne. Un PDF retiré ou
+remplacé reste récupérable dans l'historique Git.
+
+Contrôles côté serveur avant toute publication : signature `%PDF-` et fin `%%EOF`, 25 Mo au maximum (limite de
+Cloudflare Pages), refus des PDF contenant du contenu actif (`/JavaScript`, `/JS`, `/Launch`, `/EmbeddedFile`,
+`/RichMedia`), nom de fichier réduit à `A-Z a-z 0-9 . _ -`, nom de dossier au format `21-mon-dossier`, refus si le chemin
+est déjà utilisé par un autre document. Chaque publication est inscrite dans l'historique (auteur, document, fichier,
+commit). Le message de commit ne contient pas l'identifiant de l'auteur (le dépôt peut être public).
 
 ## Statistiques
 
@@ -79,6 +105,8 @@ npx wrangler@4 d1 execute lfp-admin --remote --file migrations/0001_init.sql
 npx wrangler@4 d1 execute lfp-admin --remote --file migrations/0002_statistics.sql
 npx wrangler@4 d1 execute lfp-admin-preview --remote --file migrations/0001_init.sql
 npx wrangler@4 d1 execute lfp-admin-preview --remote --file migrations/0002_statistics.sql
+npx wrangler@4 d1 execute lfp-admin --remote --file migrations/0003_publications.sql
+npx wrangler@4 d1 execute lfp-admin-preview --remote --file migrations/0003_publications.sql
 ```
 
 Tableau de bord Cloudflare → **Workers & Pages** → projet `le-francais-en-partage` → **Settings** → **Bindings** →
@@ -104,14 +132,29 @@ Projet Pages → **Settings** → **Variables and Secrets** → **Add** → type
 **Conservez `PASSWORD_PEPPER` dans un gestionnaire de mots de passe.** S'il est perdu ou modifié, plus aucun mot de passe
 ne fonctionne (voir « Secours » ci-dessous).
 
-### 3. Limitation de débit (recommandée, nécessite un domaine personnalisé)
+### 3. Publication des PDF (jeton GitHub)
+
+Sans cette étape, les pages *PDF* et *Dossiers* restent en lecture seule.
+
+1. GitHub → **Settings** → **Developer settings** → **Fine-grained personal access tokens** → **Generate new token** :
+   *Repository access* : **Only select repositories** → ce dépôt uniquement ; *Permissions* : **Contents : Read and write**,
+   **Actions : Read-only** (rien d'autre) ; expiration : 1 an au plus (notez la date pour le renouveler).
+2. Projet Pages → **Settings** → **Variables and Secrets**, **Production uniquement** :
+   `GITHUB_CONTENT_TOKEN` (type **Secret**) = le jeton ; `GITHUB_REPO` (texte) = `gkhosty/le-francais-en-partage`.
+   `GITHUB_BRANCH` est facultatif (par défaut `main`).
+3. **Ne configurez pas ces variables en Preview** : une version d'aperçu publierait sinon sur `main`, donc en production.
+4. Si une règle de protection de `main` exige une pull request ou une revue, la publication sera refusée : autorisez
+   ce jeton à contourner la règle, ou publiez sur une autre branche (`GITHUB_BRANCH`) puis fusionnez-la.
+5. Pour les PDF de plus de quelques Mo, l'offre Workers Paid est nécessaire (voir « Limites connues »).
+
+### 4. Limitation de débit (recommandée, nécessite un domaine personnalisé)
 
 Les règles de pare-feu Cloudflare s'appliquent à un domaine géré par Cloudflare, pas à `*.pages.dev`.
 Avec un domaine personnalisé : **Security** → **WAF** → **Rate limiting rules** → **Create rule** :
 chemin égal à `/api/admin/auth/login`, méthode `POST`, 10 requêtes par minute et par adresse IP, action **Block** 10 min.
 La protection intégrée (blocage après 5 échecs) fonctionne dans tous les cas.
 
-### 4. Premier compte
+### 5. Premier compte
 
 1. Déployez (push sur `main`), puis ouvrez `https://<votre-site>/admin`.
 2. La page **Installation** s'affiche : saisissez `ADMIN_SETUP_TOKEN`, votre identifiant, votre nom et votre mot de passe.
@@ -145,7 +188,8 @@ npm ci --prefix admin && npm run build --prefix admin   # administration → dis
 ```
 
 Pour servir le tout avec l'API, créez **hors du dépôt** un dossier contenant des liens vers `functions/`, `dist/` et
-`migrations/`, un `wrangler.toml` (base D1 locale `DB`) et un fichier `.dev.vars` (`PASSWORD_PEPPER`, `ADMIN_SETUP_TOKEN`),
+`migrations/`, un `wrangler.toml` (base D1 locale `DB`) et un fichier `.dev.vars` (`PASSWORD_PEPPER`, `ADMIN_SETUP_TOKEN`, et pour la publication des PDF
+`GITHUB_CONTENT_TOKEN`, `GITHUB_REPO` et `GITHUB_API_URL` pointant vers un faux serveur GitHub : ne testez jamais avec le vrai dépôt),
 puis `npx wrangler@4 d1 migrations apply <base> --local` et `npx wrangler@4 pages dev`.
 N'ajoutez pas de `wrangler.toml` au dépôt : il remplacerait la configuration du tableau de bord Cloudflare.
 
@@ -163,4 +207,9 @@ Les tests de l'administration portent le suffixe `.admin-test.ts` : le `npm test
   Cloudflare (Workers & Pages → Metrics) ; si l'audience approche de ce seuil, passez à l'offre Workers Paid (5 $ par mois,
   10 millions de requêtes incluses).
 - **Statistiques** : elles commencent le jour de la mise en service ; aucune donnée antérieure n'existe ni n'est estimée.
-- **Gestion des PDF** : lecture seule à ce stade (lot 3).
+- **Envoi de PDF** : la lecture et l'encodage d'un PDF de plusieurs Mo dépassent les 10 ms de calcul de l'offre gratuite.
+  Avec l'offre gratuite, l'envoi échouera vraisemblablement (erreur 1102 ou 503) pour la plupart des livrets : passez à Workers Paid.
+- **Délai de mise en ligne** : quelques minutes (durée de la CI). Deux publications rapprochées ne lancent qu'une mise en
+  ligne : la première est alors indiquée « incluse dans une publication suivante ».
+- **Jeton GitHub** : il expire. À expiration, la publication renvoie « GitHub refuse la publication » : créez-en un nouveau
+  et remplacez `GITHUB_CONTENT_TOKEN`.

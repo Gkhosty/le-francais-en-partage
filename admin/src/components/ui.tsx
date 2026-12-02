@@ -149,12 +149,3 @@ export function SecretBox({ title, lines, onClose, filename }: { title: string; 
     </div>
   );
 }
-
-export function Planned({ lot, children }: { lot: string; children: ReactNode }) {
-  return (
-    <div className="planned">
-      <Badge tone="info">Prévu au {lot}</Badge>
-      <div>{children}</div>
-    </div>
-  );
-}

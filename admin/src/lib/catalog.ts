@@ -1,6 +1,6 @@
 /**
- * Catalogue du site public, lu en lecture seule depuis src/data/documents.json au moment du build.
- * L'administration ne modifie jamais ce fichier (la gestion des PDF arrive au lot 3).
+ * Catalogue de la version en ligne du site public (src/data/documents.json au moment du build).
+ * Les modifications publiées depuis l'administration y apparaissent après la mise en ligne suivante.
  */
 import raw from '../../../src/data/documents.json';
 
@@ -19,9 +19,9 @@ export interface Folder {
 }
 
 /** Dossiers de public/docs/ déduits des chemins des fichiers, dans l'ordre de leur nom. */
-export function folders(): Folder[] {
+export function folders(list: readonly CatalogDocument[] = documents): Folder[] {
   const byName = new Map<string, CatalogDocument[]>();
-  for (const doc of documents) {
+  for (const doc of list) {
     if (!doc.file) continue;
     const name = doc.file.split('/')[0];
     byName.set(name, [...(byName.get(name) ?? []), doc]);
