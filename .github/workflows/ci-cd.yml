@@ -32,6 +32,11 @@ jobs:
       - run: npm test
       - run: npm run build
 
+      # Espace d'administration (/admin) : construit après le site public, dans dist/admin/.
+      - run: npm ci --prefix admin
+      - run: npm run check --prefix admin
+      - run: npm run build --prefix admin
+
       - name: Déploiement Cloudflare Pages
         if: github.event_name != 'pull_request'
         uses: cloudflare/wrangler-action@v3
