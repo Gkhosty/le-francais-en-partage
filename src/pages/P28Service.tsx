@@ -227,7 +227,7 @@ export function P28Service() {
         <section className="p28__access wrap">
           <div>
             <h2>Un accueil pour toutes et tous</h2>
-            <p>Nous adaptons l'accueil, les formations et les supports à chaque situation de handicap. Parlons-en : 01 40 09 20 21.</p>
+            <p>Nous adaptons l'accueil, les formations et les supports à chaque situation de handicap.</p>
           </div>
           <ul>
             {ACCESS.map((a) => (
@@ -256,12 +256,6 @@ export function P28Service() {
             </address>
             <address>
               <span className="eyebrow">Val-de-Marne</span>Ivry-sur-Seine
-            </address>
-            <address>
-              <span className="eyebrow">Nous contacter</span>
-              <a href="mailto:contact-competences@emmaus.asso.fr">contact-competences@emmaus.asso.fr</a>
-              <br />
-              <a href="tel:+33140092021">01 40 09 20 21</a>
             </address>
             <img className="p28__qualiopi" src={assetUrl('img/qualiopi.webp')} alt="Qualiopi, processus certifié, République française" />
           </div>

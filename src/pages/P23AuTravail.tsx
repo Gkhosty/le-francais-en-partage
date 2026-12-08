@@ -93,9 +93,6 @@ export function P23AuTravail() {
           <div className="wrap poster__footer-inner">
             <div>
               <p className="poster__footer-label">Pour obtenir les livrets</p>
-              <a className="poster__mail" href="mailto:contact-competences@emmaus.asso.fr">
-                contact-competences@emmaus.asso.fr
-              </a>
               <a className="poster__web" href="https://www.emmaus-solidarite.org" rel="noopener">
                 www.emmaus-solidarite.org
               </a>

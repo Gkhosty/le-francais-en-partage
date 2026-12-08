@@ -1287,14 +1287,6 @@
   color: var(--c-orange-poster);
 }
 
-.poster__mail {
-  display: block;
-  font-size: 17px;
-  font-weight: 700;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-
 .poster__web {
   display: block;
   margin-top: 2px;
@@ -2039,7 +2031,7 @@
 
 .p28__footer-inner {
   display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr 1.4fr auto;
+  grid-template-columns: 1.3fr 1fr 1fr auto;
   align-items: center;
   gap: 20px;
   padding-top: 22px;
