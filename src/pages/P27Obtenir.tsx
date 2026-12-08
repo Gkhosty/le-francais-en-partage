@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Page } from '../components/Page';
 
 export function P27Obtenir() {
@@ -14,11 +15,11 @@ export function P27Obtenir() {
         </p>
 
         <section className="contact-box">
-          <p>Pour recevoir les fichiers, écrivez-nous :</p>
-          <a className="contact-box__mail" href="mailto:contact-competences@emmaus.asso.fr">
-            contact-competences@emmaus.asso.fr
-          </a>
-          <p className="contact-box__hint">Indiquez simplement les séries ou les cahiers qui vous intéressent.</p>
+          <p>Pour recevoir les fichiers :</p>
+          <Link className="contact-box__mail" to="/sommaire">
+            Choisissez un cahier dans le sommaire
+          </Link>
+          <p className="contact-box__hint">Sur chaque fiche, vous pouvez le consulter, l'imprimer ou le recevoir par e-mail.</p>
         </section>
 
         <ul className="three-cols">
@@ -43,22 +44,16 @@ export function P27Obtenir() {
               <strong>
                 Paris 19<sup>e</sup>
               </strong>
-              11 rue Louise Thuliez
-              <br />
-              75019 Paris
+              Paris
             </address>
             <address>
-              <strong>Val-de-Marne</strong>4 rue de la Baignade
-              <br />
-              94200 Ivry-sur-Seine
+              <strong>Val-de-Marne</strong>Ivry-sur-Seine
             </address>
             <address>
               <strong>Sur le web</strong>
               <a href="https://competences.emmaus-solidarite.org" rel="noopener">
                 competences.emmaus-solidarite.org
               </a>
-              <br />
-              <a href="tel:+33140092021">01 40 09 20 21</a>
             </address>
           </div>
         </section>

@@ -157,6 +157,7 @@ button {
 @media print {
   .topbar,
   .page-nav,
+  .site-credit,
   .doc-actions,
   .skip-link {
     display: none !important;

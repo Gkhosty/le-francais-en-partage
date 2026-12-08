@@ -93,23 +93,16 @@ export function P23AuTravail() {
           <div className="wrap poster__footer-inner">
             <div>
               <p className="poster__footer-label">Pour obtenir les livrets</p>
-              <a className="poster__mail" href="mailto:contact-competences@emmaus.asso.fr">
-                contact-competences@emmaus.asso.fr
-              </a>
               <a className="poster__web" href="https://www.emmaus-solidarite.org" rel="noopener">
                 www.emmaus-solidarite.org
               </a>
             </div>
             <address>
               <strong>Paris</strong>
-              11 rue Louise Thuliez
-              <br />
-              75019 Paris
+              Paris 19<sup>e</sup>
             </address>
             <address>
-              <strong>Ivry-sur-Seine</strong>4 rue de la Baignade
-              <br />
-              94200 Ivry-sur-Seine
+              <strong>Ivry-sur-Seine</strong>Val-de-Marne
             </address>
           </div>
         </footer>

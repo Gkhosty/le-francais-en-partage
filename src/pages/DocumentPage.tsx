@@ -51,8 +51,7 @@ export function DocumentPage() {
         </div>
       ) : (
         <p className="doc-page__missing wrap">
-          Ce document est présenté dans le livret, mais son fichier PDF n'est pas encore en ligne. Pour l'obtenir, écrivez à{' '}
-          <a href="mailto:contact-competences@emmaus.asso.fr">contact-competences@emmaus.asso.fr</a>.
+          Ce document est présenté dans le livret, mais son fichier PDF n'est pas encore en ligne.
         </p>
       )}
     </article>
