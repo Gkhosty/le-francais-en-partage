@@ -21,6 +21,7 @@ import { P27Obtenir } from './pages/P27Obtenir';
 import { P28Service } from './pages/P28Service';
 import { SeriesGridPage } from './pages/SeriesGridPage';
 import { TestNiveau } from './pages/TestNiveau';
+import { ExamenBlanc } from './pages/ExamenBlanc';
 
 const special: Record<number, React.ReactElement> = {
   2: <P02IciOnApprend />,
@@ -52,6 +53,8 @@ const router = createRouter([
       ...Object.entries(special).map(([n, element]) => ({ path: pathOf(Number(n)), element })),
       { path: '/documents/:id', element: <DocumentPage /> },
       { path: '/test-de-niveau', element: <TestNiveau /> },
+      { path: '/examen-blanc', element: <ExamenBlanc /> },
+      { path: '/examen-blanc/:level', element: <ExamenBlanc /> },
       { path: '*', element: <NotFound /> },
     ],
   },

@@ -325,6 +325,13 @@ function Result({ oral, written, speakingIsSelf, onRestart }: { oral: LevelRank;
         </ul>
       </section>
 
+      {rank >= 4 && (
+        <p className="test-note test-note--exam">
+          <span aria-hidden="true">📝</span> Vous visez le DELF B1 ou B2 ? Entraînez-vous avec nos{' '}
+          <Link to="/examen-blanc">examens blancs B1 et B2</Link>, au format de l'examen.
+        </p>
+      )}
+
       <p className="test-note">
         Ce résultat est indicatif : ce n'est pas un diplôme, ni le DELF.
         {speakingIsSelf && ' La partie « Parler » est une auto-évaluation.'} Pour confirmer votre niveau, parlez-en à un formateur ou à
