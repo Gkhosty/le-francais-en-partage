@@ -58,6 +58,20 @@ domaine que le site : l'impression et l'affichage dans la page ne fonctionnent p
 (lettres, chiffres, `.`, `_`, `-`), mettez à jour `file` dans `documents.json`, puis lancez `npm test`.
 Chaque remplacement alourdit l'historique Git : évitez les allers-retours sur les gros fichiers.
 
+## Examens blancs B1 et B2 (`/examen-blanc`)
+
+Entraînement au format du DELF (4 épreuves sur 25). Contenu original rédigé pour le site, personnes et lieux fictifs ; ce n'est pas un sujet officiel et le site l'affiche à chaque étape. Tout reste dans le navigateur (réponses gardées dans l'onglet, enregistrement de la voix jamais envoyé).
+
+- Sujets : `src/exam/b1.ts`, `src/exam/b2.ts` (questions, scripts audio, grilles, copies modèles).
+- Barème et repère de réussite (50/100, au moins 5/25 par épreuve) : `src/exam/scoring.ts` (tests : `tests/examen-blanc.test.ts`).
+- Compréhension orale et écrite corrigées automatiquement ; production écrite et orale en auto-évaluation avec grille.
+
+### Remplacer la voix de synthèse par de vrais enregistrements
+
+1. Faire lire chaque script (`audio.segments` dans `src/exam/b1.ts` et `b2.ts`) par de vraies voix, une par personne, à débit normal, en MP3.
+2. Déposer les fichiers dans `public/audio/examen/` sous le nom de l'`id` (`b1-co1.mp3`, `b1-co2.mp3`, `b1-co3.mp3`, `b2-co1.mp3`, `b2-co2.mp3`, `b2-co3a.mp3`, `b2-co3b.mp3`, `b2-co3c.mp3`).
+3. Ajouter ces `id` dans `RECORDED_EXAM_AUDIO`, dans `src/exam/audio.ts`.
+
 ## Test de niveau en ligne (`/test-de-niveau`)
 
 D'après le « Pré-diagnostic oral, écrit, lecture » (`public/docs/01-pre-diagnostic/`). Tout se passe dans le navigateur : aucune réponse n'est envoyée ni conservée.
