@@ -50,6 +50,10 @@ export function P01Couverture() {
             <li>Libres de droit</li>
             <li>À télécharger ou à imprimer</li>
           </ul>
+          {/* Ajout web validé : le test de niveau en point d'entrée du site. */}
+          <Link to="/test-de-niveau" className="test-cta cover-page__test">
+            <span aria-hidden="true">🎯</span> Faire le test de niveau
+          </Link>
         </div>
 
         <ul className="mosaic wrap" aria-label="Quelques cahiers">
