@@ -34,11 +34,20 @@
   height: auto;
 }
 
+.topbar__menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
 .topbar__nav {
   display: flex;
   gap: 6px 28px;
   flex-wrap: wrap;
   justify-content: flex-end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   font-size: clamp(15px, 1.3vw, 17.5px);
   font-weight: 600;
 }
@@ -55,14 +64,153 @@
   border-bottom-color: var(--c-orange);
 }
 
+.topbar__nav-test {
+  display: none;
+}
+
+.topbar__test {
+  font-size: clamp(15px, 1.3vw, 17.5px);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Bouton du menu : visible seulement sur tablette et mobile. */
+.topbar__burger {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 2px solid var(--c-line);
+  border-radius: 999px;
+  background: var(--c-white);
+  color: var(--c-teal-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.topbar__burger:focus-visible {
+  outline: 3px solid var(--c-orange);
+  outline-offset: 2px;
+}
+
+.topbar__burger-icon,
+.topbar__burger-icon::before,
+.topbar__burger-icon::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.topbar__burger-icon {
+  position: relative;
+}
+
+.topbar__burger-icon::before,
+.topbar__burger-icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.topbar__burger-icon::before {
+  top: -6px;
+}
+
+.topbar__burger-icon::after {
+  top: 6px;
+}
+
+.topbar__burger[aria-expanded='true'] .topbar__burger-icon {
+  background: transparent;
+}
+
+.topbar__burger[aria-expanded='true'] .topbar__burger-icon::before {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.topbar__burger[aria-expanded='true'] .topbar__burger-icon::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Tablette, petit ordinateur et mobile : le logo et le bouton Menu ; tous les liens dans le menu déroulant. */
+@media (max-width: 1100px) {
+  .topbar__burger {
+    display: inline-flex;
+  }
+
+  .topbar a.topbar__test {
+    display: none;
+  }
+
+  .topbar__nav-test {
+    display: block;
+  }
+
+  .topbar__nav .topbar__nav-test a {
+    margin-top: 10px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: var(--c-rust);
+    color: var(--c-white);
+    text-align: center;
+    box-shadow: none;
+  }
+
+  .topbar__nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px var(--gutter) 16px;
+    background: var(--c-white);
+    border-bottom: 1px solid var(--c-line);
+    box-shadow: 0 12px 24px rgb(12 30 60 / 0.12);
+    font-size: 17px;
+  }
+
+  .topbar__nav--open {
+    display: flex;
+  }
+
+  .topbar__nav li + li {
+    border-top: 1px solid var(--c-line-soft);
+  }
+
+  .topbar__nav a {
+    display: block;
+    padding: 14px 4px;
+    border-bottom: 0;
+  }
+
+  .topbar__nav a.active {
+    color: var(--c-rust);
+    box-shadow: inset 4px 0 0 var(--c-orange);
+    padding-left: 14px;
+  }
+}
+
 @media (max-width: 640px) {
   .topbar__brand span {
     display: none;
   }
-  .topbar__nav {
-    font-size: 14.5px;
-    gap: 2px 14px;
+
+  .topbar__inner {
+    min-height: 64px;
+    gap: 12px;
   }
+
 }
 
 /* ---------- Page du livret ---------- */
