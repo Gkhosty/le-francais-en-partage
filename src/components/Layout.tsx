@@ -24,6 +24,9 @@ function TopBar() {
               <NavLink to="/obtenir-les-cahiers">Obtenir les cahiers</NavLink>
             </li>
             <li>
+              <NavLink to="/examen-blanc">Examens blancs</NavLink>
+            </li>
+            <li>
               <NavLink to="/test-de-niveau" className="topbar__test">
                 Faire le test
               </NavLink>
