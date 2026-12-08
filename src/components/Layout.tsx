@@ -23,6 +23,11 @@ function TopBar() {
             <li>
               <NavLink to="/obtenir-les-cahiers">Obtenir les cahiers</NavLink>
             </li>
+            <li>
+              <NavLink to="/test-de-niveau" className="topbar__test">
+                Faire le test
+              </NavLink>
+            </li>
           </ul>
         </nav>
       </div>

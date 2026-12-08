@@ -58,6 +58,42 @@ domaine que le site : l'impression et l'affichage dans la page ne fonctionnent p
 (lettres, chiffres, `.`, `_`, `-`), mettez à jour `file` dans `documents.json`, puis lancez `npm test`.
 Chaque remplacement alourdit l'historique Git : évitez les allers-retours sur les gros fichiers.
 
+## Test de niveau en ligne (`/test-de-niveau`)
+
+D'après le « Pré-diagnostic oral, écrit, lecture » (`public/docs/01-pre-diagnostic/`). Tout se passe dans le navigateur : aucune réponse n'est envoyée ni conservée.
+
+- Questions, textes, niveaux et cahiers conseillés : `src/test/content.ts`.
+- Barème et correction de la phrase écrite : `src/test/scoring.ts` (tests : `tests/test-niveau.test.ts`).
+
+### Remplacer la voix de l'appareil par de vrais enregistrements
+
+Tant qu'un audio n'est pas enregistré, le site lit le texte avec la voix française de l'appareil.
+
+1. Enregistrer chaque phrase ci-dessous (voix calme, débit lent), en MP3.
+2. Déposer les fichiers dans `public/audio/test/` avec le nom indiqué.
+3. Ajouter leur nom (sans `.mp3`) dans `RECORDED_AUDIO`, dans `src/test/content.ts`.
+
+| Fichier | Texte à lire |
+|---|---|
+| `accueil.mp3` | Bonjour. Ce test dure environ dix minutes. Il donne un niveau estimé. Écoutez, puis touchez la bonne réponse. Si vous ne savez pas, touchez : je ne sais pas. |
+| `oral-consigne.mp3` | Écoutez la question. Touchez la bonne réponse. |
+| `oral-ou.mp3` | Où habitez-vous ? |
+| `oral-depuis.mp3` | Depuis quand êtes-vous ici ? |
+| `oral-travail.mp3` | Le travail. |
+| `oral-rendez-vous.mp3` | Un rendez-vous. |
+| `oral-nom.mp3` | Écrivez votre nom. |
+| `oral-vert.mp3` | Touchez le bouton vert. |
+| `parler-consigne.mp3` | Présentez-vous à voix haute. Dites votre nom, où vous habitez, depuis quand vous êtes ici. Ensuite, écoutez les exemples et choisissez celui qui vous ressemble. |
+| `parler-a11.mp3` | Hacène… Nanterre… |
+| `parler-a1.mp3` | Je m'appelle… Hacène… je… Nanterre… |
+| `parler-a2.mp3` | Je m'appelle Hacène, je vis à Nanterre depuis un an. |
+| `parler-b1.mp3` | Je m'appelle Hacène, je vis à Nanterre depuis un an et je cherche une formation. |
+| `parler-b2.mp3` | Je m'appelle Hacène, je vis à Nanterre, une ville que j'apprécie beaucoup… |
+| `ecrire-consigne.mp3` | Écrivez la phrase avec vos informations : Je m'appelle, puis votre prénom. Je vis à, puis votre ville. Je suis ici pour, puis la raison. |
+| `lire-consigne.mp3` | Lisez. Touchez la bonne réponse. |
+| `lire-travail.mp3` | Travail. |
+| `lire-ville.mp3` | Ville. |
+
 ## Sécurité et cache
 
 `public/_headers` est appliqué par Cloudflare Pages : politique de sécurité du contenu (CSP), HSTS,

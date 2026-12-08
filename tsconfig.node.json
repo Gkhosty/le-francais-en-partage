@@ -15,5 +15,5 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["tests", "vite.config.ts", "src/data/catalog.ts", "src/data/documents.json"]
+  "include": ["tests", "vite.config.ts", "src/data/catalog.ts", "src/data/documents.json", "src/data/booklet.ts", "src/test/scoring.ts", "src/test/content.ts"]
 }

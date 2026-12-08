@@ -15,6 +15,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/components.css';
 import './styles/pages.css';
+import './styles/test.css';
 import { App } from './App';
 
 createRoot(document.getElementById('root')!).render(

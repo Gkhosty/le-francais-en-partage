@@ -70,6 +70,13 @@ export function P05Reperes() {
             orienter chaque personne.
           </p>
         </aside>
+
+        {/* Ajout web : test de niveau en ligne, d'après le pré-diagnostic. */}
+        <p className="p05__test">
+          <Link to="/test-de-niveau" className="test-cta">
+            <span aria-hidden="true">🎯</span> Faire le test de niveau en ligne
+          </Link>
+        </p>
       </div>
     </Page>
   );
