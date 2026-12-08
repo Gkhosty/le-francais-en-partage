@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { assetUrl } from '../data/catalog';
 import { bookletPages } from '../data/booklet';
+import { trackPageView } from '../lib/track';
 
 function TopBar() {
   return (
@@ -59,6 +60,7 @@ export function Layout() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
+    trackPageView(pathname);
   }, [pathname]);
 
   return (
