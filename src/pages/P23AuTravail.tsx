@@ -102,14 +102,10 @@ export function P23AuTravail() {
             </div>
             <address>
               <strong>Paris</strong>
-              11 rue Louise Thuliez
-              <br />
-              75019 Paris
+              Paris 19<sup>e</sup>
             </address>
             <address>
-              <strong>Ivry-sur-Seine</strong>4 rue de la Baignade
-              <br />
-              94200 Ivry-sur-Seine
+              <strong>Ivry-sur-Seine</strong>Val-de-Marne
             </address>
           </div>
         </footer>

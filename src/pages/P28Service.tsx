@@ -252,14 +252,10 @@ export function P28Service() {
             </p>
             <address>
               <span className="eyebrow">Paris 19e</span>
-              11 rue Louise Thuliez
-              <br />
-              75019 Paris
+              Paris
             </address>
             <address>
-              <span className="eyebrow">Val-de-Marne</span>4 rue de la Baignade
-              <br />
-              94200 Ivry-sur-Seine
+              <span className="eyebrow">Val-de-Marne</span>Ivry-sur-Seine
             </address>
             <address>
               <span className="eyebrow">Nous contacter</span>

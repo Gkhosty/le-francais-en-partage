@@ -68,10 +68,10 @@ export function P01Couverture() {
               <span className="cover-page__city">
                 Paris 19<sup>e</sup>
               </span>
-              11 rue Louise Thuliez · 75019 Paris
+              Paris
             </address>
             <address>
-              <span className="cover-page__city">Val-de-Marne</span>4 rue de la Baignade · 94200 Ivry-sur-Seine
+              <span className="cover-page__city">Val-de-Marne</span>Ivry-sur-Seine
             </address>
             <a className="cover-page__web" href="https://competences.emmaus-solidarite.org" rel="noopener">
               competences.emmaus-solidarite.org

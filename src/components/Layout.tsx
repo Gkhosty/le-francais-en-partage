@@ -73,6 +73,9 @@ export function Layout() {
         <Outlet />
       </main>
       <PageNav />
+      <footer className="site-credit wrap">
+        <p>Site réalisé par Gulbaddin KHOSTY et Hacene HAIFI</p>
+      </footer>
     </>
   );
 }

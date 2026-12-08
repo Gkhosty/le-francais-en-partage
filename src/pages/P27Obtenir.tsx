@@ -43,14 +43,10 @@ export function P27Obtenir() {
               <strong>
                 Paris 19<sup>e</sup>
               </strong>
-              11 rue Louise Thuliez
-              <br />
-              75019 Paris
+              Paris
             </address>
             <address>
-              <strong>Val-de-Marne</strong>4 rue de la Baignade
-              <br />
-              94200 Ivry-sur-Seine
+              <strong>Val-de-Marne</strong>Ivry-sur-Seine
             </address>
             <address>
               <strong>Sur le web</strong>
