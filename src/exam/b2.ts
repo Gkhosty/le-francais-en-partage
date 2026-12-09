@@ -275,6 +275,17 @@ export const EXAM_B2: Exam = {
               "N'est-ce pas aux citoyens de résister à la publicité, plutôt qu'à la loi de l'interdire ?",
               'Vous ne craignez pas que des emplois disparaissent dans ce secteur ?',
             ],
+            model: [
+              "Introduction. Le document évoque la décision de plusieurs municipalités de réduire les panneaux publicitaires. D'un côté, les élus dénoncent une pollution visuelle et une incitation à consommer ; de l'autre, les professionnels rappellent que la publicité finance des services et soutient le commerce local. La question est donc la suivante : faut-il limiter la publicité dans l'espace public, au nom de l'intérêt général ? Je montrerai d'abord les effets négatifs de l'affichage, puis je nuancerai, avant de proposer une solution.",
+              "Première partie. Il me semble que l'espace public appartient à tous, et que personne n'a choisi d'y être exposé à des messages commerciaux. Les écrans lumineux, en particulier, consomment de l'énergie et attirent le regard en permanence, ce qui est d'autant plus problématique qu'ils visent aussi les enfants.",
+              "Deuxième partie. Néanmoins, il serait injuste de mettre toutes les publicités sur le même plan. Une affiche pour un concert local ou pour la boulangerie du quartier n'a pas le même effet qu'une campagne nationale. Et il est vrai que certaines recettes publicitaires financent des abribus ou des vélos en libre-service.",
+              "Conclusion. Je suis donc favorable à une réduction ciblée : supprimer les grands écrans numériques, tout en réservant des espaces gratuits aux associations et aux commerces de proximité. Ainsi, on protégerait le cadre de vie sans priver l'économie locale de visibilité.",
+            ],
+            followUpModel: [
+              "Les petits commerces disposent aujourd'hui d'autres moyens, bien moins coûteux : les réseaux sociaux, le bouche-à-oreille, les panneaux municipaux gratuits que je propose. En réalité, ce sont surtout les grandes enseignes qui peuvent se payer ces panneaux.",
+              "Je ne nie pas la responsabilité individuelle. Mais on ne peut pas demander à un enfant de « résister » à un écran géant sur le chemin de l'école. Le rôle de la loi est justement de protéger ceux qui sont le plus exposés.",
+              "C'est une vraie inquiétude, je vous l'accorde. Cela dit, le secteur peut se reconvertir vers d'autres supports, et une transition peut être organisée sur plusieurs années, avec un accompagnement des salariés.",
+            ],
           },
           {
             title: 'Document 2 · Le droit à la déconnexion',
@@ -283,6 +294,17 @@ export const EXAM_B2: Exam = {
               "Bloquer les courriels, n'est-ce pas infantiliser les salariés ?",
               "Que faire dans les métiers où l'on doit être joignable en urgence ?",
               'Certains préfèrent travailler le soir pour être libres la journée. Que leur répondez-vous ?',
+            ],
+            model: [
+              "Introduction. Ce document aborde la question des messages professionnels reçus en dehors des heures de travail. Certaines entreprises bloquent les courriels après 20 heures, alors que d'autres défendent la liberté de chacun d'organiser son temps. On peut donc se demander si l'entreprise doit imposer la déconnexion pour protéger ses salariés. Je présenterai les risques d'une connexion permanente, puis les limites d'une interdiction stricte.",
+              "Première partie. Recevoir des messages le soir crée une pression constante : même sans répondre, on y pense. À long terme, cela peut provoquer de la fatigue, voire un épuisement professionnel. De plus, ceux qui n'osent pas ignorer un message de leur supérieur ne sont pas vraiment libres.",
+              "Deuxième partie. Toutefois, une règle identique pour tous a ses limites. Certains métiers exigent une disponibilité ponctuelle, et certains salariés, notamment les parents, préfèrent travailler tard pour être présents l'après-midi.",
+              "Conclusion. À mon sens, la meilleure solution est un droit à la déconnexion garanti, mais souple : par défaut, pas de message après une certaine heure, avec des exceptions définies collectivement. L'essentiel est qu'aucun salarié ne soit pénalisé parce qu'il n'a pas répondu.",
+            ],
+            followUpModel: [
+              "Je ne crois pas. Il ne s'agit pas de traiter les salariés comme des enfants, mais de rééquilibrer une relation inégale : quand un supérieur écrit à 22 heures, le salarié se sent souvent obligé de répondre.",
+              "Pour ces métiers, des astreintes existent déjà : elles sont prévues, limitées et rémunérées. C'est très différent d'une disponibilité permanente et implicite.",
+              "Je leur réponds qu'ils doivent pouvoir le faire, à condition que ce soit leur choix. On peut écrire le soir et programmer l'envoi du message le lendemain matin : ainsi, on reste libre sans imposer son rythme aux autres.",
             ],
           },
         ],

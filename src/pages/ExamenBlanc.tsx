@@ -5,7 +5,7 @@ import { usePageTitle } from '../lib/usePageTitle';
 import { canPlayExamAudio, isRecorded, onExamVoicesReady, playExamAudio, speakLines, stopExamAudio } from '../exam/audio';
 import { EXAM_B1 } from '../exam/b1';
 import { EXAM_B2 } from '../exam/b2';
-import { countWords, examResult, gridMax, maxPoints, shuffledOrder, type Answers, type GridScores } from '../exam/scoring';
+import { countWords, examResult, gridMax, maxPoints, questionsOf, shuffledOrder, type Answers, type GridScores } from '../exam/scoring';
 import type { AudioDoc, Criterion, Exam, ExamDoc, Exercise, Level, Question, SpeakingChoice, SpeakingPart, TextBlock } from '../exam/types';
 import { NotFound } from './NotFound';
 
@@ -34,6 +34,10 @@ interface RunState {
   readingDeadline?: number;
   writingDeadline?: number;
   text: string;
+  /** Texte corrigé par la personne après lecture de la copie modèle. Absent tant qu'elle n'y a pas touché. */
+  revised?: string;
+  /** Brouillon de préparation de l'oral. */
+  notes: string;
   writingGrid: GridScores;
   speakingGrid: GridScores;
   choices: Record<string, number>;
@@ -61,7 +65,7 @@ function newRun(exam: Exam): RunState {
       }
     }
   }
-  return { stepIndex: 0, answers: {}, orders, plays: {}, text: '', writingGrid: {}, speakingGrid: {}, choices: {} };
+  return { stepIndex: 0, answers: {}, orders, plays: {}, text: '', notes: '', writingGrid: {}, speakingGrid: {}, choices: {} };
 }
 
 function storageKey(level: Level): string {
@@ -278,7 +282,7 @@ function GridForm({ grid, scores, onChange }: { grid: Criterion[]; scores: GridS
                 </label>
                 <select id={`grid-${c.id}`} value={scores[c.id] ?? ''} onChange={(e) => onChange({ ...scores, [c.id]: Number(e.target.value) })}>
                   <option value="" disabled>
-                    –
+                    Note
                   </option>
                   {steps.map((s) => (
                     <option key={s} value={s}>
@@ -306,19 +310,12 @@ function GridForm({ grid, scores, onChange }: { grid: Criterion[]; scores: GridS
   );
 }
 
-function Recorder() {
+function Recorder({ url, onRecorded }: { url?: string; onRecorded: (url: string) => void }) {
   const supported = typeof window !== 'undefined' && 'MediaRecorder' in window && !!navigator.mediaDevices?.getUserMedia;
   const [state, setState] = useState<'idle' | 'recording' | 'denied'>('idle');
-  const [url, setUrl] = useState<string>();
   const recorder = useRef<MediaRecorder | null>(null);
 
-  useEffect(
-    () => () => {
-      recorder.current?.stream.getTracks().forEach((t) => t.stop());
-      if (url) URL.revokeObjectURL(url);
-    },
-    [url],
-  );
+  useEffect(() => () => recorder.current?.stream.getTracks().forEach((t) => t.stop()), []);
 
   if (!supported) return <p className="test-help">Pour vous réécouter, enregistrez-vous avec l'application dictaphone de votre téléphone.</p>;
 
@@ -330,10 +327,7 @@ function Recorder() {
       rec.ondataavailable = (e) => chunks.push(e.data);
       rec.onstop = () => {
         stream.getTracks().forEach((t) => t.stop());
-        setUrl((old) => {
-          if (old) URL.revokeObjectURL(old);
-          return URL.createObjectURL(new Blob(chunks, { type: rec.mimeType }));
-        });
+        onRecorded(URL.createObjectURL(new Blob(chunks, { type: rec.mimeType })));
       };
       recorder.current = rec;
       rec.start();
@@ -363,12 +357,71 @@ function Recorder() {
       )}
       {state === 'recording' && <span className="exam-recorder__live">Enregistrement en cours…</span>}
       {state === 'denied' && <p className="test-help">Le micro n'est pas autorisé. Vous pouvez parler sans vous enregistrer.</p>}
-      {url && state !== 'recording' && (
-        <audio controls src={url}>
-          <track kind="captions" />
-        </audio>
-      )}
+      {url && state !== 'recording' && <MyRecording url={url} />}
       <p className="test-note">L'enregistrement reste sur votre appareil. Il n'est jamais envoyé.</p>
+    </div>
+  );
+}
+
+function MyRecording({ url }: { url: string }) {
+  return (
+    <audio controls src={url} className="exam-recording">
+      <track kind="captions" />
+    </audio>
+  );
+}
+
+/** Exemples de réponses de l'oral, selon les sujets choisis. Le débat B2 reprend le document de la partie précédente. */
+function speakingModels(exam: Exam, choices: Record<string, number>) {
+  let last: SpeakingChoice | undefined;
+  return exam.speaking.parts.map((part) => {
+    const chosen = part.choices && choices[part.id] !== undefined ? part.choices[choices[part.id]] : undefined;
+    const inherited = part.choices ? undefined : last;
+    if (chosen) last = chosen;
+    return {
+      part,
+      subject: chosen?.title ?? (!part.examiner ? inherited?.title : undefined),
+      model: part.model ?? chosen?.model ?? inherited?.followUpModel,
+      missingChoice: !!part.choices && !chosen,
+    };
+  });
+}
+
+function SpeakingModels({ exam, choices }: { exam: Exam; choices: Record<string, number> }) {
+  return (
+    <div className="exam-models">
+      {speakingModels(exam, choices).map(({ part, subject, model, missingChoice }) => (
+        <section key={part.id} className="exam-model">
+          <p className="exam-model__title">
+            {part.title}
+            {subject && <> · {subject}</>}
+          </p>
+          {missingChoice ? (
+            <p>
+              <em>Vous n'avez pas choisi de sujet pour cette partie.</em>
+            </p>
+          ) : model ? (
+            model.map((line) => <p key={line}>{line}</p>)
+          ) : (
+            <p>
+              <em>Pas d'exemple pour cette partie.</em>
+            </p>
+          )}
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function WritingModel({ exam }: { exam: Exam }) {
+  return (
+    <div className="exam-model">
+      {exam.writing.model.map((b, i) => (
+        <div key={i}>
+          {b.title && <p className="exam-model__title">{b.title}</p>}
+          {b.text && <p>{b.text}</p>}
+        </div>
+      ))}
     </div>
   );
 }
@@ -564,32 +617,52 @@ function WritingScreen({ exam, run, setRun, onNext }: { exam: Exam; run: RunStat
 function WritingReview({ exam, run, setRun, onNext }: { exam: Exam; run: RunState; setRun: React.Dispatch<React.SetStateAction<RunState>>; onNext: () => void }) {
   const w = exam.writing;
   const done = w.grid.every((c) => run.writingGrid[c.id] !== undefined);
+  const empty = !run.text.trim();
+  const revised = run.revised ?? run.text;
   return (
     <div className="test-step">
       <Heading eyebrow="Épreuve 3 · Production écrite">Je relis et je m'évalue</Heading>
-      <p className="exam-instruction">Comparez votre texte avec la copie modèle. Puis donnez-vous une note pour chaque critère, honnêtement.</p>
+      <p className="exam-instruction">
+        Le temps de l'épreuve est fini : votre texte est gardé tel quel. Comparez-le avec la copie modèle, corrigez-le dans le cadre plus bas, puis
+        donnez-vous une note pour chaque critère.
+      </p>
       <div className="exam-compare">
         <section>
-          <h3>Mon texte ({countWords(run.text)} mots)</h3>
-          <div className="exam-mytext">{run.text.trim() ? run.text : <em>Vous n'avez rien écrit.</em>}</div>
+          <h3>Mon texte de l'épreuve ({countWords(run.text)} mots)</h3>
+          <div className="exam-mytext">{empty ? <em>Vous n'avez rien écrit pendant l'épreuve.</em> : run.text}</div>
         </section>
         <section>
           <h3>Copie modèle</h3>
-          <div className="exam-model">
-            {w.model.map((b, i) => (
-              <div key={i}>
-                {b.title && <p className="exam-model__title">{b.title}</p>}
-                {b.text && <p>{b.text}</p>}
-              </div>
-            ))}
-          </div>
+          <WritingModel exam={exam} />
         </section>
       </div>
-      <h3 className="exam-grid__title">Ma grille d'évaluation</h3>
+      <label htmlFor="exam-revision" className="exam-label">
+        {empty ? 'J’écris mon texte maintenant, pour m’entraîner' : 'Je corrige mon texte'}
+      </label>
+      <p className="test-help" id="exam-revision-aide">
+        {empty
+          ? 'Écrivez ici votre texte. Il ne compte pas dans la note, mais vous pourrez le comparer avec la copie modèle dans le résultat.'
+          : 'Corrigez vos erreurs ici. Votre note porte sur le texte de l’épreuve ; la version corrigée vous sert à progresser.'}
+      </p>
+      <textarea
+        id="exam-revision"
+        aria-describedby="exam-revision-aide"
+        className="test-input test-input--area exam-textarea"
+        rows={12}
+        value={revised}
+        onChange={(e) => setRun((r) => ({ ...r, revised: e.target.value }))}
+        autoCorrect="off"
+        autoCapitalize="sentences"
+        spellCheck={false}
+      />
+      <p className={countWords(revised) >= w.minWords ? 'exam-words exam-words--ok' : 'exam-words'}>
+        {countWords(revised)} mot{countWords(revised) > 1 ? 's' : ''} sur {w.minWords} minimum
+      </p>
+      <h3 className="exam-grid__title">Ma grille d'évaluation (texte de l'épreuve)</h3>
       <GridForm grid={w.grid} scores={run.writingGrid} onChange={(s) => setRun((r) => ({ ...r, writingGrid: s }))} />
       <p className="test-note">Cette note est la vôtre : elle est indicative. Seul un correcteur habilité donne une note officielle. Montrez votre texte à un formateur si vous le pouvez.</p>
       <div className="exam-actions">
-        {!done && <p className="test-help">Donnez une note à chaque critère pour continuer.</p>}
+        {!done && <p className="test-help">Choisissez une note dans chaque liste pour continuer.</p>}
         <button type="button" className="test-btn test-btn--primary" disabled={!done} onClick={onNext}>
           Passer à l'oral
         </button>
@@ -630,7 +703,12 @@ function SpeakingPartBlock({ part, choice, onChoose, inherited }: { part: Speaki
   );
 }
 
-function SpeakingScreen({ exam, run, setRun, onNext }: { exam: Exam; run: RunState; setRun: React.Dispatch<React.SetStateAction<RunState>>; onNext: () => void }) {
+interface RecordingProps {
+  recording?: string;
+  onRecorded: (url: string) => void;
+}
+
+function SpeakingScreen({ exam, run, setRun, onNext, recording, onRecorded }: { exam: Exam; run: RunState; setRun: React.Dispatch<React.SetStateAction<RunState>>; onNext: () => void } & RecordingProps) {
   const s = exam.speaking;
   const [prepEnd, setPrepEnd] = useState<number>();
   let lastChoice: SpeakingChoice | undefined;
@@ -655,7 +733,23 @@ function SpeakingScreen({ exam, run, setRun, onNext }: { exam: Exam; run: RunSta
         if (part.choices && choice !== undefined) lastChoice = part.choices[choice];
         return block;
       })}
-      <Recorder />
+      <label htmlFor="exam-notes" className="exam-label">
+        Mon brouillon de préparation
+      </label>
+      <p className="test-help" id="exam-notes-aide">
+        Notez vos idées, votre plan, des mots clés. Pas de phrases complètes : à l'examen, on ne lit pas ses notes.
+      </p>
+      <textarea
+        id="exam-notes"
+        aria-describedby="exam-notes-aide"
+        className="test-input test-input--area exam-textarea exam-textarea--notes"
+        rows={6}
+        value={run.notes}
+        onChange={(e) => setRun((r) => ({ ...r, notes: e.target.value }))}
+        autoCapitalize="sentences"
+        spellCheck={false}
+      />
+      <Recorder url={recording} onRecorded={onRecorded} />
       <div className="exam-actions">
         <button type="button" className="test-btn test-btn--primary" onClick={onNext}>
           J'ai fini, je m'évalue
@@ -665,17 +759,30 @@ function SpeakingScreen({ exam, run, setRun, onNext }: { exam: Exam; run: RunSta
   );
 }
 
-function SpeakingReview({ exam, run, setRun, onNext }: { exam: Exam; run: RunState; setRun: React.Dispatch<React.SetStateAction<RunState>>; onNext: () => void }) {
+function SpeakingReview({ exam, run, setRun, onNext, recording }: { exam: Exam; run: RunState; setRun: React.Dispatch<React.SetStateAction<RunState>>; onNext: () => void; recording?: string }) {
   const grid = exam.speaking.grid;
   const done = grid.every((c) => run.speakingGrid[c.id] !== undefined);
   return (
     <div className="test-step">
       <Heading eyebrow="Épreuve 4 · Production orale">Je m'évalue</Heading>
-      <p className="exam-instruction">Réécoutez-vous si vous vous êtes enregistré. Donnez-vous une note pour chaque critère.</p>
+      <p className="exam-instruction">Réécoutez-vous, comparez avec les exemples de réponses, puis donnez-vous une note pour chaque critère.</p>
+      <div className="exam-compare">
+        <section>
+          <h3>Ma production</h3>
+          {recording ? <MyRecording url={recording} /> : <p className="test-help">Pas d'enregistrement.</p>}
+          <div className="exam-mytext">{run.notes.trim() ? run.notes : <em>Pas de brouillon.</em>}</div>
+        </section>
+        <section>
+          <h3>Exemples de réponses</h3>
+          <SpeakingModels exam={exam} choices={run.choices} />
+        </section>
+      </div>
+      <p className="test-note">Ces exemples montrent une réponse possible au niveau {exam.level}. Il n'y a pas une seule bonne réponse à l'oral.</p>
+      <h3 className="exam-grid__title">Ma grille d'évaluation</h3>
       <GridForm grid={grid} scores={run.speakingGrid} onChange={(s) => setRun((r) => ({ ...r, speakingGrid: s }))} />
       <p className="test-note">Cette note est indicative. Si vous le pouvez, entraînez-vous devant un formateur ou une autre personne.</p>
       <div className="exam-actions">
-        {!done && <p className="test-help">Donnez une note à chaque critère pour voir le résultat.</p>}
+        {!done && <p className="test-help">Choisissez une note dans chaque liste pour voir le résultat.</p>}
         <button type="button" className="test-btn test-btn--primary" disabled={!done} onClick={onNext}>
           Voir mon résultat
         </button>
@@ -689,9 +796,14 @@ function fmt(n: number): string {
 }
 
 function Corrections({ title, exercises, run }: { title: string; exercises: Exercise[]; run: RunState }) {
+  const questions = questionsOf(exercises);
+  const right = questions.filter((q) => run.answers[q.id] === q.answer).length;
+  let number = 0;
   return (
-    <details className="exam-corrections">
-      <summary>{title} : les corrections</summary>
+    <details className="exam-corrections" open>
+      <summary>
+        {title} : {right} bonne{right > 1 ? 's' : ''} réponse{right > 1 ? 's' : ''} sur {questions.length}
+      </summary>
       {exercises.map((ex) => (
         <div key={ex.id}>
           <h4>{ex.title}</h4>
@@ -703,17 +815,31 @@ function Corrections({ title, exercises, run }: { title: string; exercises: Exer
                   <Transcript doc={d.audio} />
                 </details>
               )}
-              <ol>
+              <ol className="exam-corr-list">
                 {d.questions.map((q) => {
+                  number += 1;
                   const given = run.answers[q.id];
                   const ok = given === q.answer;
                   return (
                     <li key={q.id} className={ok ? 'exam-corr exam-corr--ok' : 'exam-corr exam-corr--ko'}>
-                      <span>{q.prompt}</span>
-                      <span>
-                        <span aria-hidden="true">{ok ? '✅' : '❌'}</span> Bonne réponse : <strong>{q.options[q.answer]}</strong>
-                        {!ok && <> · Votre réponse : {given === undefined ? 'aucune' : q.options[given]}</>}
-                      </span>
+                      <p className="exam-corr__q">
+                        <span className="exam-corr__num">{number}.</span> {q.prompt}
+                        <span className="exam-corr__badge">{ok ? `Juste · ${fmt(q.points)} pt${q.points > 1 ? 's' : ''}` : 'Faux · 0 pt'}</span>
+                      </p>
+                      <dl className="exam-corr__answers">
+                        <div className={ok ? 'exam-corr__mine exam-corr__mine--ok' : 'exam-corr__mine exam-corr__mine--ko'}>
+                          <dt>
+                            <span aria-hidden="true">{ok ? '✅' : '❌'}</span> Votre réponse
+                          </dt>
+                          <dd>{given === undefined ? <em>Pas de réponse</em> : q.options[given]}</dd>
+                        </div>
+                        <div className="exam-corr__right">
+                          <dt>
+                            <span aria-hidden="true">✔️</span> Bonne réponse
+                          </dt>
+                          <dd>{q.options[q.answer]}</dd>
+                        </div>
+                      </dl>
                     </li>
                   );
                 })}
@@ -726,7 +852,51 @@ function Corrections({ title, exercises, run }: { title: string; exercises: Exer
   );
 }
 
-function ResultScreen({ exam, run, onRestart }: { exam: Exam; run: RunState; onRestart: () => void }) {
+function WritingCorrection({ exam, run }: { exam: Exam; run: RunState }) {
+  const revised = run.revised !== undefined && run.revised.trim() && run.revised !== run.text ? run.revised : undefined;
+  return (
+    <details className="exam-corrections" open>
+      <summary>Production écrite : votre texte et la copie modèle</summary>
+      <div className="exam-compare">
+        <section>
+          <h3>Votre texte de l'épreuve ({countWords(run.text)} mots)</h3>
+          <div className="exam-mytext">{run.text.trim() ? run.text : <em>Vous n'avez rien écrit pendant l'épreuve.</em>}</div>
+          {revised && (
+            <>
+              <h3 className="exam-compare__sub">Votre version corrigée ({countWords(revised)} mots)</h3>
+              <div className="exam-mytext">{revised}</div>
+            </>
+          )}
+        </section>
+        <section>
+          <h3>Copie modèle</h3>
+          <WritingModel exam={exam} />
+        </section>
+      </div>
+    </details>
+  );
+}
+
+function SpeakingCorrection({ exam, run, recording }: { exam: Exam; run: RunState; recording?: string }) {
+  return (
+    <details className="exam-corrections" open>
+      <summary>Production orale : votre production et des exemples de réponses</summary>
+      <div className="exam-compare">
+        <section>
+          <h3>Votre production</h3>
+          {recording ? <MyRecording url={recording} /> : <p className="test-help">Pas d'enregistrement (il disparaît si vous rechargez la page).</p>}
+          <div className="exam-mytext">{run.notes.trim() ? run.notes : <em>Pas de brouillon.</em>}</div>
+        </section>
+        <section>
+          <h3>Exemples de réponses</h3>
+          <SpeakingModels exam={exam} choices={run.choices} />
+        </section>
+      </div>
+    </details>
+  );
+}
+
+function ResultScreen({ exam, run, onRestart, recording }: { exam: Exam; run: RunState; onRestart: () => void; recording?: string }) {
   const r = examResult(exam, run.answers, run.writingGrid, run.speakingGrid);
   const rows: [string, number, number, string][] = [
     ['Compréhension de l’oral', r.listening, maxPoints(exam.listening.exercises), 'corrigé par le site'],
@@ -777,6 +947,8 @@ function ResultScreen({ exam, run, onRestart }: { exam: Exam; run: RunState; onR
       </p>
       <Corrections title="Compréhension de l’oral" exercises={exam.listening.exercises} run={run} />
       <Corrections title="Compréhension des écrits" exercises={exam.reading.exercises} run={run} />
+      <WritingCorrection exam={exam} run={run} />
+      <SpeakingCorrection exam={exam} run={run} recording={recording} />
       <div className="exam-actions">
         <Link to={pathOf(BOOKLET_PAGE[exam.level])} className="test-btn test-btn--primary">
           Les cahiers FLE {exam.level} pour progresser
@@ -798,6 +970,20 @@ function ExamRunner({ exam }: { exam: Exam }) {
   usePageTitle(exam.title);
   const steps = useMemo(() => stepsOf(exam), [exam]);
   const [run, setRun] = useRun(exam);
+  // L'enregistrement de l'oral reste en mémoire, jamais dans le stockage : il disparaît au rechargement.
+  const [recording, setRecording] = useState<string>();
+  const recordingRef = useRef<string | undefined>(undefined);
+  const onRecorded = useCallback((url: string) => {
+    if (recordingRef.current) URL.revokeObjectURL(recordingRef.current);
+    recordingRef.current = url;
+    setRecording(url);
+  }, []);
+  useEffect(
+    () => () => {
+      if (recordingRef.current) URL.revokeObjectURL(recordingRef.current);
+    },
+    [],
+  );
   const step = steps[Math.min(run.stepIndex, steps.length - 1)];
 
   const goTo = useCallback(
@@ -818,6 +1004,9 @@ function ExamRunner({ exam }: { exam: Exam }) {
   const endReading = useCallback(() => goTo(firstWriting), [goTo, firstWriting]);
   const restart = () => {
     stopExamAudio();
+    if (recordingRef.current) URL.revokeObjectURL(recordingRef.current);
+    recordingRef.current = undefined;
+    setRecording(undefined);
     setRun(newRun(exam));
   };
 
@@ -849,13 +1038,13 @@ function ExamRunner({ exam }: { exam: Exam }) {
       screen = <WritingReview exam={exam} run={run} setRun={setRun} onNext={next} />;
       break;
     case 'speaking':
-      screen = <SpeakingScreen exam={exam} run={run} setRun={setRun} onNext={next} />;
+      screen = <SpeakingScreen exam={exam} run={run} setRun={setRun} onNext={next} recording={recording} onRecorded={onRecorded} />;
       break;
     case 'speaking-review':
-      screen = <SpeakingReview exam={exam} run={run} setRun={setRun} onNext={next} />;
+      screen = <SpeakingReview exam={exam} run={run} setRun={setRun} onNext={next} recording={recording} />;
       break;
     case 'result':
-      screen = <ResultScreen exam={exam} run={run} onRestart={restart} />;
+      screen = <ResultScreen exam={exam} run={run} onRestart={restart} recording={recording} />;
       break;
   }
 
