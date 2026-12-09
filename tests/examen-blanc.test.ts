@@ -81,3 +81,21 @@ describe('Outils', () => {
     expect([...shuffledOrder(4, random)].sort()).toEqual([0, 1, 2, 3]);
   });
 });
+
+describe("Exemples de réponses de l'oral", () => {
+  it.each([EXAM_B1, EXAM_B2])('$title : chaque partie a un exemple, quel que soit le sujet choisi', (exam) => {
+    let previous: Exam['speaking']['parts'][number]['choices'];
+    for (const part of exam.speaking.parts) {
+      if (part.choices) {
+        for (const ch of part.choices) expect(ch.model?.length, `${part.id} · ${ch.title}`).toBeGreaterThan(0);
+      } else if (part.examiner) {
+        expect(part.model?.length, part.id).toBeGreaterThan(0);
+      } else {
+        for (const ch of previous ?? []) {
+          expect(ch.followUpModel?.length, `${part.id} · ${ch.title}`).toBe(ch.examiner?.length);
+        }
+      }
+      previous = part.choices ?? previous;
+    }
+  });
+});

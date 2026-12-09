@@ -89,6 +89,10 @@ export interface SpeakingChoice {
   text: string;
   /** Relances de l'examinateur, lues par la voix de synthèse. */
   examiner?: string[];
+  /** Exemple de réponse d'un candidat pour ce document ou ce sujet. */
+  model?: string[];
+  /** Exemple de réponses aux relances, quand elles arrivent dans la partie suivante (débat B2). */
+  followUpModel?: string[];
 }
 
 export interface SpeakingPart {
@@ -99,6 +103,8 @@ export interface SpeakingPart {
   /** Questions posées par l'examinateur (lues à voix haute). */
   examiner?: string[];
   choices?: SpeakingChoice[];
+  /** Exemple de réponse d'un candidat, pour une partie sans choix. */
+  model?: string[];
 }
 
 export interface SpeakingTask {
