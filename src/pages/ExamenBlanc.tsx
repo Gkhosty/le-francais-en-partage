@@ -161,11 +161,27 @@ function Transcript({ doc }: { doc: AudioDoc }) {
   );
 }
 
+/** Temps de lecture des questions avant la première écoute, puis pause avant la suivante, comme au DELF. */
+const LISTEN_PAUSE_MS = 30_000;
+
 function AudioPlayer({ doc, used, onUse }: { doc: AudioDoc; used: number; onUse: () => void }) {
   useVoices();
   const [playing, setPlaying] = useState(false);
+  // Après une reprise en cours d'exercice, on ne fait pas attendre une deuxième fois.
+  const [waitUntil, setWaitUntil] = useState<number | undefined>(() => (used === 0 ? Date.now() + LISTEN_PAUSE_MS : undefined));
+  const [now, setNow] = useState(() => Date.now());
   useEffect(() => () => stopExamAudio(), []);
+  useEffect(() => {
+    if (!waitUntil) return;
+    const t = window.setInterval(() => {
+      const current = Date.now();
+      setNow(current);
+      if (current >= waitUntil) setWaitUntil(undefined);
+    }, 250);
+    return () => window.clearInterval(t);
+  }, [waitUntil]);
   const left = doc.plays - used;
+  const waiting = waitUntil !== undefined && left > 0 && !playing;
 
   if (!canPlayExamAudio(doc)) {
     return (
@@ -199,9 +215,14 @@ function AudioPlayer({ doc, used, onUse }: { doc: AudioDoc; used: number; onUse:
         <button
           type="button"
           className="test-audio test-audio--big"
-          disabled={left <= 0}
+          disabled={left <= 0 || waiting}
           onClick={() => {
-            if (playExamAudio(doc, () => setPlaying(false))) {
+            if (
+              playExamAudio(doc, () => {
+                setPlaying(false);
+                if (used + 1 < doc.plays) setWaitUntil(Date.now() + LISTEN_PAUSE_MS);
+              })
+            ) {
               onUse();
               setPlaying(true);
             }
@@ -209,6 +230,14 @@ function AudioPlayer({ doc, used, onUse }: { doc: AudioDoc; used: number; onUse:
         >
           <span aria-hidden="true">🔊</span> {used === 0 ? 'Écouter' : 'Écouter encore'}
         </button>
+      )}
+      {waiting && (
+        <p className="exam-player__wait" role="timer">
+          {used === 0 ? 'Lisez les questions' : 'Pause avant la deuxième écoute'} : <strong>{formatTime((waitUntil ?? now) - now)}</strong>{' '}
+          <button type="button" className="exam-player__skip" onClick={() => setWaitUntil(undefined)}>
+            Passer l’attente
+          </button>
+        </p>
       )}
       <p className="exam-player__count" aria-live="polite">
         {playing
@@ -459,7 +488,7 @@ function Intro({ exam, onStart, resumable, onRestart }: { exam: Exam; onStart: (
     ['Compréhension de l’oral', `environ ${exam.listening.minutes} min`, 'Corrigée par le site'],
     ['Compréhension des écrits', `${exam.reading.minutes} min`, 'Corrigée par le site'],
     ['Production écrite', `${exam.writing.minutes} min`, 'Vous vous évaluez avec une grille et une copie modèle'],
-    ['Production orale', `${exam.speaking.minutes} min + ${exam.speaking.prepMinutes} min de préparation`, 'Vous vous évaluez avec une grille'],
+    ['Production orale', `${exam.speaking.minutes} min + ${exam.speaking.prepMinutes} min de préparation`, 'Vous vous évaluez avec une grille et des exemples de réponses'],
   ];
   return (
     <div className="test-step">
@@ -522,6 +551,9 @@ function ExerciseScreen({
   run,
   setRun,
   onNext,
+  onPrev,
+  nextLabel = 'Exercice suivant',
+  nextWarning,
   timer,
 }: {
   eyebrow: string;
@@ -529,6 +561,9 @@ function ExerciseScreen({
   run: RunState;
   setRun: React.Dispatch<React.SetStateAction<RunState>>;
   onNext: () => void;
+  onPrev?: () => void;
+  nextLabel?: string;
+  nextWarning?: string;
   timer?: React.ReactNode;
 }) {
   const numbers = new Map(exercise.documents.flatMap((d) => d.questions).map((q, i) => [q.id, i + 1]));
@@ -564,8 +599,14 @@ function ExerciseScreen({
             {unanswered} question{unanswered > 1 ? 's' : ''} sans réponse. Une réponse vide ne rapporte pas de point.
           </p>
         )}
+        {nextWarning && <p className="test-help">{nextWarning}</p>}
+        {onPrev && (
+          <button type="button" className="test-btn test-btn--ghost" onClick={onPrev}>
+            Exercice précédent
+          </button>
+        )}
         <button type="button" className="test-btn test-btn--primary" onClick={onNext}>
-          Exercice suivant
+          {nextLabel}
         </button>
       </div>
     </div>
@@ -1016,7 +1057,19 @@ function ExamRunner({ exam }: { exam: Exam }) {
       screen = <Intro exam={exam} resumable={run.stepIndex > 0 || Object.keys(run.answers).length > 0} onStart={() => goTo(Math.max(1, run.stepIndex))} onRestart={restart} />;
       break;
     case 'listening':
-      screen = <ExerciseScreen key={`l${step.index}`} eyebrow="Épreuve 1 · Compréhension de l'oral" exercise={exam.listening.exercises[step.index]} run={run} setRun={setRun} onNext={next} />;
+      screen = (
+        <ExerciseScreen
+          key={`l${step.index}`}
+          eyebrow="Épreuve 1 · Compréhension de l'oral"
+          exercise={exam.listening.exercises[step.index]}
+          run={run}
+          setRun={setRun}
+          onNext={next}
+          {...(step.index === exam.listening.exercises.length - 1
+            ? { nextLabel: 'Passer à la compréhension des écrits', nextWarning: "Vous ne pourrez plus revenir à l'écoute." }
+            : { nextWarning: 'Comme au DELF, vous ne pourrez pas revenir à cet exercice.' })}
+        />
+      );
       break;
     case 'reading':
       screen = (
@@ -1027,6 +1080,10 @@ function ExamRunner({ exam }: { exam: Exam }) {
           run={run}
           setRun={setRun}
           onNext={next}
+          onPrev={step.index > 0 ? () => goTo(run.stepIndex - 1) : undefined}
+          {...(step.index === exam.reading.exercises.length - 1
+            ? { nextLabel: 'Passer à la production écrite', nextWarning: 'Vous ne pourrez plus revenir à la lecture.' }
+            : {})}
           timer={run.readingDeadline && <Countdown deadline={run.readingDeadline} onExpire={endReading} label="Temps restant pour les écrits" />}
         />
       );

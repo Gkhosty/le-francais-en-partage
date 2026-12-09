@@ -164,7 +164,7 @@ export const EXAM_B1: Exam = {
               q('b1-ce1-1', 'Quelle formation a lieu uniquement pendant la journée, en semaine ?', ['A', 'B', 'C', 'D'], 'C', 1),
               q('b1-ce1-2', 'Quelle formation est entièrement gratuite ?', ['A', 'B', 'C', 'D'], 'A', 1),
               q('b1-ce1-3', 'Quelle formation se fait sans groupe et sans formateur présent ?', ['A', 'B', 'C', 'D'], 'D', 1),
-              q('b1-ce1-4', 'Quelle formation propose les plus petits groupes ?', ['A', 'B', 'C', 'D'], 'B', 1),
+              q('b1-ce1-4', 'Parmi les formations en groupe, laquelle a les plus petits groupes ?', ['A', 'B', 'C', 'D'], 'B', 1),
               q('b1-ce1-5', "Quelle formation ne donne pas d'attestation ?", ['A', 'B', 'C', 'D'], 'A', 1),
               q('b1-ce1-6', 'Quelle formation correspond à tous vos critères ?', ['A', 'B', 'C', 'D'], 'B', 1),
             ],
@@ -237,7 +237,7 @@ export const EXAM_B1: Exam = {
     quote: '« Pour faire des économies, la mairie envisage de fermer la piscine municipale le dimanche. Donnez-nous votre avis sur le forum des habitants ! »',
     task: 'Vous écrivez un message sur le forum. Vous expliquez ce que la piscine représente pour vous ou pour votre entourage, vous donnez votre opinion sur ce projet et vous proposez une autre solution. (160 mots minimum)',
     grid: [
-      c('consigne', 'Respect de la consigne', 2, "Ai-je écrit un message de forum, aux habitants et à la mairie, avec au moins 160 mots ?"),
+      c('consigne', 'Respect de la consigne', 2, "Ai-je écrit un message de forum d'au moins 160 mots, sur un ton poli (formule d'appel, vouvoiement de la mairie, signature) ?"),
       c('faits', 'Présenter des faits, son expérience', 4, 'Ai-je raconté concrètement ce que la piscine représente (qui, quand, pourquoi) ?'),
       c('pensee', 'Exprimer sa pensée', 4, 'Ai-je donné une opinion claire, avec des raisons, et proposé une autre solution ?'),
       c('coherence', 'Cohérence et cohésion', 3, 'Mon texte a-t-il des paragraphes et des mots de liaison (pourtant, donc, à mon avis…) ?'),
@@ -301,7 +301,7 @@ export const EXAM_B1: Exam = {
               "Bonjour monsieur. J'ai acheté ce téléphone ici il y a une semaine et il ne s'allume plus. Je voudrais l'échanger, s'il vous plaît.",
               "Je comprends, mais j'ai jeté la boîte parce que je ne pensais pas avoir de problème. Le téléphone est neuf, il n'est pas abîmé, regardez.",
               "Oui, bien sûr, voici le ticket de caisse. Vous voyez la date : c'était mardi dernier. Le téléphone est encore sous garantie, non ?",
-              "Trois semaines, c'est très long. J'ai besoin de mon téléphone pour le travail. Est-ce que vous pourriez me prêter un téléphone pendant la réparation ? Sinon, je préfère être remboursé. Je peux parler au responsable du magasin ?",
+              "Trois semaines, c'est très long. J'ai besoin de mon téléphone pour le travail. Est-ce que vous pourriez me prêter un téléphone pendant la réparation ? Sinon, je préfère un remboursement. Je peux parler au responsable du magasin ?",
             ],
           },
           {

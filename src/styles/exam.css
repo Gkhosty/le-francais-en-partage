@@ -107,6 +107,24 @@
   color: var(--c-teal-ink);
 }
 
+.exam-player__wait {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--c-ink);
+}
+
+.exam-player__skip {
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--c-teal-ink);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .exam-player__note {
   flex-basis: 100%;
   margin: 0;

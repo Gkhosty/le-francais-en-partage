@@ -232,7 +232,7 @@ export const EXAM_B2: Exam = {
     intro: [
       'Le conseil municipal de votre ville envisage de rendre les transports en commun gratuits pour tous les habitants. Cette mesure serait financée par une hausse des impôts locaux. Le journal de la ville ouvre ses colonnes aux lecteurs.',
     ],
-    task: 'Vous écrivez un article dans lequel vous donnez votre opinion argumentée sur ce projet. Vous illustrerez vos arguments par des exemples précis. (250 mots minimum)',
+    task: 'Vous écrivez un article dans lequel vous donnez votre opinion argumentée sur ce projet. Vous illustrerez vos arguments par des exemples précis. Donnez un titre à votre article. (250 mots minimum)',
     grid: [
       c('consigne', 'Respect de la consigne', 2, 'Ai-je écrit un article pour le journal, avec un titre et au moins 250 mots ?'),
       c('registre', 'Registre adapté', 2, 'Mon ton convient-il à un journal (ni familier, ni trop personnel) ?'),
@@ -314,7 +314,7 @@ export const EXAM_B2: Exam = {
         title: 'Partie 2 · Débat',
         duration: '10 à 13 minutes',
         instruction:
-          "Écoutez les objections de l'examinateur sur le document que vous avez choisi. Défendez votre opinion, nuancez, réfutez. Mettez l'enregistrement en pause entre deux objections si vous avez besoin de temps.",
+          "L'examinateur vous fait des objections sur le document que vous avez choisi. Écoutez une objection, répondez-y (défendez votre opinion, nuancez, réfutez), puis passez à la suivante.",
       },
     ],
     grid: [
