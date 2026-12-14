@@ -1,9 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
 import { Cover } from '../components/Cover';
 import { DocActions } from '../components/DocActions';
-import { getDocument, isAvailable, pdfUrl } from '../data/catalog';
+import { getDocument, isAvailable, pagesLabel, pdfUrl } from '../data/catalog';
 import { pageOfDocument } from '../data/documentPages';
-import { pathOf } from '../data/booklet';
 import { usePageTitle } from '../lib/usePageTitle';
 import { NotFound } from './NotFound';
 
@@ -23,12 +22,12 @@ export function DocumentPage() {
         <Cover docId={doc.id} className="doc-page__cover" eager />
         <div className="doc-page__info">
           {page && (
-            <Link className="doc-page__back" to={pathOf(page.n)}>
+            <Link className="doc-page__back" to={page.path}>
               ← {page.label}
             </Link>
           )}
           <h1 className="doc-page__title">{doc.title}</h1>
-          <p className="doc-page__meta">{doc.pages} pages · PDF · libre de droit</p>
+          <p className="doc-page__meta">{pagesLabel(doc.pages)} · PDF · libre de droit</p>
           <DocActions docId={doc.id} variant="full" />
           {available && (
             <p className="doc-page__hint">

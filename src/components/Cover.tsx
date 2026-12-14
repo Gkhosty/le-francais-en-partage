@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { coverUrl, getDocument } from '../data/catalog';
+import { coverUrl, getDocument, pagesLabel } from '../data/catalog';
 
 interface Props {
   docId: string;
@@ -14,7 +14,7 @@ export function Cover({ docId, className = '', badge = true, eager = false }: Pr
   if (!doc) throw new Error(`Document inconnu : ${docId}`);
   const showBadge = badge && !doc.cover.badgeInImage;
   return (
-    <Link to={`/documents/${doc.id}`} className={`cover ${className}`} aria-label={`${doc.title}, ${doc.pages} pages`}>
+    <Link to={`/documents/${doc.id}`} className={`cover ${className}`} aria-label={`${doc.title}, ${pagesLabel(doc.pages)}`}>
       <img
         src={coverUrl(doc.id)}
         alt=""
@@ -25,7 +25,7 @@ export function Cover({ docId, className = '', badge = true, eager = false }: Pr
       />
       {showBadge && (
         <span className="cover__badge" aria-hidden="true">
-          <b>{doc.pages}</b> pages
+          <b>{doc.pages}</b> {doc.pages > 1 ? 'pages' : 'page'}
         </span>
       )}
     </Link>

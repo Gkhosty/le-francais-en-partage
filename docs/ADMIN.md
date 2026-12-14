@@ -29,7 +29,7 @@ Le rendu a été comparé au pixel près avant et après, sur 9 pages, en versio
 
 ## Gestion des PDF
 
-Périmètre : les 69 documents présentés dans le livret. Aucun document nouveau n'est créé et aucun texte, aucune page ni
+Périmètre : les 89 documents du catalogue (69 présentés dans le livret, 20 sur les pages bénévoles et formateurs). Aucun document nouveau n'est créé et aucun texte, aucune page ni
 aucune couverture du site public n'est modifié depuis l'administration. Quatre opérations, réservées aux rôles
 Administrateur et Éditeur :
 

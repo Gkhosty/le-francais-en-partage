@@ -19,9 +19,9 @@ const code = (fn: () => unknown) => {
 };
 
 describe('catalogue src/data/documents.json', () => {
-  it('re-sérialise chacun des 69 documents à l’identique (format du fichier conservé)', () => {
+  it('re-sérialise chacun des 89 documents à l’identique (format du fichier conservé)', () => {
     const lines = catalogText.split('\n').filter((line) => line.trim().startsWith('{'));
-    expect(lines).toHaveLength(69);
+    expect(lines).toHaveLength(89);
     for (const line of lines) {
       const doc = JSON.parse(line.trim().replace(/,$/, ''));
       expect(`  ${serializeDocument(doc)}`).toBe(line.replace(/,$/, ''));

@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
+import { PageCards } from '../components/PageCards';
 import { PageLink } from '../components/PageLink';
 import type { Band, Pill } from '../components/SeriesHeader';
+import { trainerCards } from './volunteers';
 
 export interface GridItem {
   doc: string;
@@ -24,6 +26,8 @@ export interface GridSeries {
   /** Encadré placé dans la dernière case de la grille. */
   noteBox?: ReactNode;
   accent2?: 'yellow' | 'orange';
+  /** Bloc ajouté par le site sous la note (absent du livret). */
+  extra?: ReactNode;
 }
 
 const pages = (n: number, label = `page ${n}`) => <PageLink n={n}>{label}</PageLink>;
@@ -269,5 +273,6 @@ export const gridSeries: GridSeries[] = [
       </>
     ),
     accent2: 'orange',
+    extra: <PageCards title="Pour les bénévoles et les formateurs occasionnels" cards={trainerCards} />,
   },
 ];

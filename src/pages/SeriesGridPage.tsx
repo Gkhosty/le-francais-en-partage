@@ -26,6 +26,7 @@ export function SeriesGridPage({ series }: { series: GridSeries }) {
         {series.noteBox && <NoteBox accent={accent}>{series.noteBox}</NoteBox>}
       </section>
       {series.note && <Note accent={accent}>{series.note}</Note>}
+      {series.extra}
     </Page>
   );
 }

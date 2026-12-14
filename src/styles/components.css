@@ -52,6 +52,28 @@
   font-weight: 600;
 }
 
+/* Entre 1101 et 1400 px, les cinq liens du menu tiennent sur une ligne grâce à des écarts plus serrés. */
+@media (min-width: 1101px) and (max-width: 1400px) {
+  .topbar__menu {
+    gap: 14px;
+  }
+
+  .topbar__nav {
+    flex-wrap: nowrap;
+    gap: 6px 14px;
+  }
+
+  .topbar__nav a {
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1101px) and (max-width: 1180px) {
+  .topbar__nav {
+    font-size: 14.5px;
+  }
+}
+
 .topbar__nav a {
   color: var(--c-teal-ink);
   text-decoration: none;

@@ -1,8 +1,9 @@
-import { bookletPages, type BookletPage } from './booklet';
+import { bookletPages } from './booklet';
+import { extraPage } from './extraPages';
 
-/** Page du livret où chaque document est présenté (pour le lien « retour »). */
-const DOC_PAGE: Record<string, number> = {};
-const assign = (n: number, ids: string[]) => ids.forEach((id) => (DOC_PAGE[id] ??= n));
+/** Page où chaque document est présenté (pour le lien « retour ») : numéro de page du livret ou adresse d'une page ajoutée. */
+const DOC_PAGE: Record<string, number | string> = {};
+const assign = (page: number | string, ids: string[]) => ids.forEach((id) => (DOC_PAGE[id] ??= page));
 
 assign(6, ['illettrisme-1', 'illettrisme-2', 'illettrisme-3', 'illettrisme-4']);
 assign(7, ['alpha-1', 'alpha-2', 'alpha-3', 'alpha-4', 'alpha-entrainement']);
@@ -22,8 +23,23 @@ assign(20, ['ia-stagiaire', 'ia-reference', 'ia-tome1', 'ia-tome2', 'ia-tome3', 
 assign(22, ['ecole-guide', 'ecole-carnet']);
 assign(24, ['travail-a1-ateliers', 'travail-a1-outils', 'travail-a1-carnet']);
 assign(25, ['travail-a2-ateliers', 'travail-a2-outils', 'travail-a2-carnet']);
+assign('/devenir-formateur-occasionnel', ['formateur-livret', 'formateur-faq']);
+assign('/autour-de-la-table', ['benevole-guide', 'benevole-faq', 'benevole-participant']);
+for (const theme of ['francais', 'numerique', 'emploi']) {
+  assign(
+    `/autour-de-la-table/${theme}`,
+    ['cles', 'outils', 'classeur', 'carnet', 'affiche'].map((kind) => `atelier-${theme}-${kind}`),
+  );
+}
 
-export function pageOfDocument(id: string): BookletPage | undefined {
-  const n = DOC_PAGE[id];
-  return n === undefined ? undefined : bookletPages.find((p) => p.n === n);
+export interface DocumentHome {
+  path: string;
+  label: string;
+}
+
+export function pageOfDocument(id: string): DocumentHome | undefined {
+  const page = DOC_PAGE[id];
+  if (page === undefined) return undefined;
+  if (typeof page === 'string') return extraPage(page);
+  return bookletPages.find((p) => p.n === page);
 }

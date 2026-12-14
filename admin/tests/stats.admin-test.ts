@@ -54,6 +54,8 @@ describe('signaux du site public', () => {
     expect(isAvailableDocId('alpha-1')).toBe(false); // PDF non fourni : pas de bouton
     expect(isTrackedPath('/illettrisme')).toBe(true);
     expect(isTrackedPath('/documents/alpha-1')).toBe(true);
+    expect(isTrackedPath('/autour-de-la-table/emploi')).toBe(true);
+    expect(isTrackedPath('/documents/benevole-guide')).toBe(true);
     expect(isTrackedPath('/documents/inconnu')).toBe(false);
     expect(isTrackedPath('/<script>')).toBe(false);
   });
