@@ -577,6 +577,8 @@
 .toc__group--numerique { border-left-color: #41349a; }
 .toc__group--ecole { border-left-color: #1f5fa8; }
 .toc__group--emploi { border-left-color: #b23f2c; }
+.toc__group--benevoles { border-left-color: var(--c-orange); }
+.toc__group--benevoles h2 { color: var(--c-teal-ink); }
 
 .badge-new {
   margin-left: 10px;
