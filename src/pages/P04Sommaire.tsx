@@ -97,6 +97,25 @@ const EXTRA_ROWS: ExtraRow[] = [
   { to: '/autour-de-la-table/emploi', name: 'Atelier emploi', desc: "Cap sur l'emploi !", covers: ['atelier-emploi-cles', 'atelier-emploi-outils', 'atelier-emploi-affiche'] },
 ];
 
+/** Ligne d'une page ajoutée : pas de numéro de page, une flèche à la place. */
+function ExtraLine({ row }: { row: ExtraRow }) {
+  return (
+    <Link to={row.to} className="toc__line">
+      <span className="toc__label">
+        <strong>{row.name}</strong> <span className="toc__desc">{row.desc}</span>
+        {row.covers.map((id) => (
+          <img key={id} className="toc__mini" src={coverUrl(id)} alt="" loading="lazy" />
+        ))}
+        <span className="badge-new">Nouveau</span>
+      </span>
+      <span className="toc__dots" aria-hidden="true" />
+      <span className="toc__num" aria-hidden="true">
+        →
+      </span>
+    </Link>
+  );
+}
+
 function TocLine({ n, children }: { n: number; children: React.ReactNode }) {
   return (
     <Link to={pathOf(n)} className="toc__line">
@@ -143,36 +162,20 @@ export function P04Sommaire() {
                       ))}
                       {row.isNew && <span className="badge-new">Nouveau</span>}
                     </TocLine>
+                    {row.n === 18 && (
+                      <ul className="toc__sub" aria-label="Pages ajoutées au site, hors livret">
+                        {EXTRA_ROWS.map((extra) => (
+                          <li key={extra.to}>
+                            <ExtraLine row={extra} />
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 ))}
               </ul>
             </section>
           ))}
-
-          <section className="toc__group toc__group--benevoles">
-            <h2>
-              <span className="toc__group-title">Bénévoles et formateurs</span> <em>Hors livret · pages ajoutées au site</em>
-            </h2>
-            <ul>
-              {EXTRA_ROWS.map((row) => (
-                <li key={row.to}>
-                  <Link to={row.to} className="toc__line">
-                    <span className="toc__label">
-                      <strong>{row.name}</strong> <span className="toc__desc">{row.desc}</span>
-                      {row.covers.map((id) => (
-                        <img key={id} className="toc__mini" src={coverUrl(id)} alt="" loading="lazy" />
-                      ))}
-                      <span className="badge-new">Nouveau</span>
-                    </span>
-                    <span className="toc__dots" aria-hidden="true" />
-                    <span className="toc__num" aria-hidden="true">
-                      →
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
 
           <ul className="toc__plain">
             <li>
