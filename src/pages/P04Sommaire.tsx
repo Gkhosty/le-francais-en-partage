@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Page } from '../components/Page';
 import { pathOf } from '../data/booklet';
-import { assetUrl } from '../data/catalog';
+import { assetUrl, coverUrl } from '../data/catalog';
 
 interface Row {
   n: number;
@@ -81,6 +81,22 @@ const GROUPS: Group[] = [
   },
 ];
 
+interface ExtraRow {
+  to: string;
+  name: string;
+  desc: string;
+  covers: string[];
+}
+
+/** Pages ajoutées par le site, hors livret : elles n'ont pas de numéro de page. */
+const EXTRA_ROWS: ExtraRow[] = [
+  { to: '/devenir-formateur-occasionnel', name: 'Devenir formateur occasionnel', desc: 'Livret complet et FAQ', covers: ['formateur-livret', 'formateur-faq'] },
+  { to: '/autour-de-la-table', name: 'Autour de la table', desc: 'Guide du bénévole, FAQ, Le participant devient formateur', covers: ['benevole-guide', 'benevole-faq', 'benevole-participant'] },
+  { to: '/autour-de-la-table/francais', name: 'Atelier de conversation', desc: 'On parle français ?', covers: ['atelier-francais-cles', 'atelier-francais-outils', 'atelier-francais-affiche'] },
+  { to: '/autour-de-la-table/numerique', name: 'Atelier numérique', desc: 'Le numérique sans stress', covers: ['atelier-numerique-cles', 'atelier-numerique-outils', 'atelier-numerique-affiche'] },
+  { to: '/autour-de-la-table/emploi', name: 'Atelier emploi', desc: "Cap sur l'emploi !", covers: ['atelier-emploi-cles', 'atelier-emploi-outils', 'atelier-emploi-affiche'] },
+];
+
 function TocLine({ n, children }: { n: number; children: React.ReactNode }) {
   return (
     <Link to={pathOf(n)} className="toc__line">
@@ -132,6 +148,31 @@ export function P04Sommaire() {
               </ul>
             </section>
           ))}
+
+          <section className="toc__group toc__group--benevoles">
+            <h2>
+              <span className="toc__group-title">Bénévoles et formateurs</span> <em>Hors livret · pages ajoutées au site</em>
+            </h2>
+            <ul>
+              {EXTRA_ROWS.map((row) => (
+                <li key={row.to}>
+                  <Link to={row.to} className="toc__line">
+                    <span className="toc__label">
+                      <strong>{row.name}</strong> <span className="toc__desc">{row.desc}</span>
+                      {row.covers.map((id) => (
+                        <img key={id} className="toc__mini" src={coverUrl(id)} alt="" loading="lazy" />
+                      ))}
+                      <span className="badge-new">Nouveau</span>
+                    </span>
+                    <span className="toc__dots" aria-hidden="true" />
+                    <span className="toc__num" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
 
           <ul className="toc__plain">
             <li>
