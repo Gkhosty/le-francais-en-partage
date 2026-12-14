@@ -9,6 +9,7 @@ const MENU_LINKS = [
   { to: '/reperes', label: 'Trouver son niveau' },
   { to: '/obtenir-les-cahiers', label: 'Obtenir les cahiers' },
   { to: '/examen-blanc', label: 'Examens blancs' },
+  { to: '/autour-de-la-table', label: 'Bénévoles' },
 ];
 
 function TopBar() {

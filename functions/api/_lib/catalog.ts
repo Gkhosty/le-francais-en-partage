@@ -1,6 +1,7 @@
 /** Catalogue et pages du site public, lus en lecture seule (jamais modifiés par l'administration). */
 import raw from '../../../src/data/documents.json';
 import { bookletPages } from '../../../src/data/booklet';
+import { extraPages } from '../../../src/data/extraPages';
 
 interface RawDocument {
   id: string;
@@ -31,19 +32,22 @@ export function documentByFile(file: string): CatalogEntry | undefined {
 
 const titleById = new Map((raw as RawDocument[]).map((doc) => [doc.id, doc.title]));
 const availableIds = new Set((raw as RawDocument[]).filter((doc) => doc.file).map((doc) => doc.id));
-const bookletPaths = new Set(bookletPages.map((page) => page.path));
+const bookletPaths = new Set([...bookletPages, ...extraPages].map((page) => page.path));
 
 export function isAvailableDocId(id: string): boolean {
   return availableIds.has(id);
 }
 
-/** Pages du site public dont on compte les vues : les 28 pages du livret et les fiches des documents. */
+/** Pages du site public dont on compte les vues : les 28 pages du livret, les pages ajoutées et les fiches des documents. */
 export function isTrackedPath(path: string): boolean {
   if (bookletPaths.has(path)) return true;
   const match = /^\/documents\/([a-z0-9-]{1,60})$/.exec(path);
   return match !== null && titleById.has(match[1]);
 }
-const pageLabels = new Map(bookletPages.map((page) => [page.path, `p. ${page.n} · ${page.label}`]));
+const pageLabels = new Map([
+  ...bookletPages.map((page) => [page.path, `p. ${page.n} · ${page.label}`] as const),
+  ...extraPages.map((page) => [page.path, `Hors livret · ${page.label}`] as const),
+]);
 
 /** Libellé lisible d'une page source du site public (« /documents/a1-1 », « /illettrisme »…). */
 export function sourceLabel(path: string | null): string {

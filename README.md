@@ -1,7 +1,8 @@
 # Le français en partage
 
 Site React + TypeScript qui reproduit le livret « Le français en partage » (28 pages, une route par page)
-et met à disposition les PDF des cahiers : consulter, imprimer, télécharger.
+et met à disposition les PDF des cahiers : consulter, imprimer, télécharger. Cinq pages ajoutées hors livret présentent
+les documents pour les bénévoles et les formateurs occasionnels.
 
 Le site est **100 % statique** (aucun serveur, aucune base de données). Il est hébergé sur
 **Cloudflare Pages** et déployé automatiquement par **GitHub Actions** à chaque push.
@@ -21,14 +22,14 @@ npm run dev        # http://localhost:5173
 
 ```bash
 npm run typecheck
-npm test           # vérifie aussi les 62 PDF : présents, valides, noms sûrs, ≤ 25 Mo
+npm test           # vérifie aussi les 82 PDF : présents, valides, noms sûrs, ≤ 25 Mo
 npm run build      # produit dist/
 npm run preview    # sert dist/ en local
 ```
 
 ## Données
 
-- `src/data/documents.json` : les 69 documents du livret (titre, pages, fichier, source de la couverture).
+- `src/data/documents.json` : les 89 documents (69 du livret, 20 des pages bénévoles et formateurs) (titre, pages, fichier, source de la couverture).
   `file: null` = document annoncé dans le livret dont le PDF n'existe pas encore ; le site l'affiche sans lien.
 - `src/data/booklet.ts` : les 28 pages et leurs adresses.
 - `scripts/extract_assets.py` : régénère couvertures, mosaïque, miniatures, logo et Qualiopi depuis les PDF
@@ -37,8 +38,8 @@ npm run preview    # sert dist/ en local
 
 ## Documents PDF
 
-Les 62 PDF sont dans `public/docs/`, un dossier par série, et sont publiés tels quels à l'adresse `/docs/…`.
-Ils sont versionnés dans Git (≈ 236 Mo, aucun fichier au-dessus de 25 Mo). Ils doivent rester sur le même
+Les 82 PDF sont dans `public/docs/`, un dossier par série, et sont publiés tels quels à l'adresse `/docs/…`.
+Ils sont versionnés dans Git (≈ 268 Mo, aucun fichier au-dessus de 25 Mo). Ils doivent rester sur le même
 domaine que le site : l'impression et l'affichage dans la page ne fonctionnent pas avec des PDF hébergés ailleurs.
 
 | Dossier | Contenu |
@@ -53,10 +54,29 @@ domaine que le site : l'impression et l'affichage dans la page ne fonctionnent p
 | `16-comprendre-l-ecole` | Comprendre l'école |
 | `17-emploi-a1`, `18-emploi-a2`, `19-lexiques-metiers` | FLE et emploi |
 | `20-idees-pedagogiques` | Idées pédagogiques |
+| `21-formateur-occasionnel` | Devenir formateur occasionnel (livret et FAQ) |
+| `22-autour-de-la-table` | Autour de la table : guide, FAQ du bénévole, Le participant devient formateur |
+| `23-atelier-francais` à `25-atelier-emploi` | Ateliers Français, Numérique, Emploi : clés en main, boîte à outils, classeur de suivi, carnet, affiche |
 
 **Ajouter ou remplacer un PDF** : déposez-le dans le bon dossier avec un nom sans espace ni accent
 (lettres, chiffres, `.`, `_`, `-`), mettez à jour `file` dans `documents.json`, puis lancez `npm test`.
 Chaque remplacement alourdit l'historique Git : évitez les allers-retours sur les gros fichiers.
+
+## Pages bénévoles et formateurs (hors livret)
+
+Ces documents ne figurent pas dans le livret : leurs pages reprennent la mise en page des pages séries, sans numéro et
+hors de la suite « page précédente / page suivante ». Les textes viennent mot pour mot des couvertures, 4es de couverture
+et affiches des PDF ; seules les aides d'impression (format A5, champs de l'affiche) sont propres au site.
+
+| Adresse | Contenu |
+| --- | --- |
+| `/devenir-formateur-occasionnel` | Livret (68 p.) et FAQ (8 p.) |
+| `/autour-de-la-table` | Guide (36 p.), FAQ du bénévole (8 p.), Le participant devient formateur (16 p.) |
+| `/autour-de-la-table/francais`, `/numerique`, `/emploi` | 5 documents par atelier |
+
+- Pages et textes : `src/data/extraPages.ts`, `src/data/volunteers.ts`, `src/pages/VolunteerPages.tsx`.
+- Accès : menu « Bénévoles » et bloc ajouté sous la page 18 « Pour former et accompagner ».
+- Couvertures : rendues depuis la page 1 de chaque PDF (`"cover": { "pdf": true }`).
 
 ## Examens blancs B1 et B2 (`/examen-blanc`)
 

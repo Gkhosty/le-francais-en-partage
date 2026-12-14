@@ -39,3 +39,8 @@ export function pdfUrl(doc: CatalogDocument): string {
   if (!doc.file) throw new Error(`Le document « ${doc.id} » n'a pas de fichier PDF.`);
   return assetUrl(`docs/${doc.file.split('/').map(encodeURIComponent).join('/')}`);
 }
+
+/** « 1 page », « 12 pages ». */
+export function pagesLabel(pages: number): string {
+  return `${pages} ${pages > 1 ? 'pages' : 'page'}`;
+}
