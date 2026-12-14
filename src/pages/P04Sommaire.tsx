@@ -85,7 +85,7 @@ interface ExtraRow {
   to: string;
   name: string;
   desc: string;
-  covers: string[];
+  covers?: string[];
 }
 
 /** Pages ajoutées par le site, hors livret : elles n'ont pas de numéro de page. */
@@ -97,13 +97,25 @@ const EXTRA_ROWS: ExtraRow[] = [
   { to: '/autour-de-la-table/emploi', name: 'Atelier emploi', desc: "Cap sur l'emploi !", covers: ['atelier-emploi-cles', 'atelier-emploi-outils', 'atelier-emploi-affiche'] },
 ];
 
+/** Examens blancs en ligne, sous « Préparer les examens ». */
+const EXAM_ROWS: ExtraRow[] = [
+  { to: '/examen-blanc/b1', name: 'Examen blanc DELF B1', desc: 'Entraînement en ligne · 4 épreuves' },
+  { to: '/examen-blanc/b2', name: 'Examen blanc DELF B2', desc: 'Entraînement en ligne · 4 épreuves' },
+];
+
+/** Pages ajoutées rangées sous une ligne du livret : numéro de la ligne → pages. */
+const SUB_ROWS: Record<number, { label: string; rows: ExtraRow[] }> = {
+  16: { label: 'Examens blancs en ligne, hors livret', rows: EXAM_ROWS },
+  18: { label: 'Pages ajoutées au site, hors livret', rows: EXTRA_ROWS },
+};
+
 /** Ligne d'une page ajoutée : pas de numéro de page, une flèche à la place. */
 function ExtraLine({ row }: { row: ExtraRow }) {
   return (
     <Link to={row.to} className="toc__line">
       <span className="toc__label">
         <strong>{row.name}</strong> <span className="toc__desc">{row.desc}</span>
-        {row.covers.map((id) => (
+        {row.covers?.map((id) => (
           <img key={id} className="toc__mini" src={coverUrl(id)} alt="" loading="lazy" />
         ))}
         <span className="badge-new">Nouveau</span>
@@ -162,9 +174,9 @@ export function P04Sommaire() {
                       ))}
                       {row.isNew && <span className="badge-new">Nouveau</span>}
                     </TocLine>
-                    {row.n === 18 && (
-                      <ul className="toc__sub" aria-label="Pages ajoutées au site, hors livret">
-                        {EXTRA_ROWS.map((extra) => (
+                    {SUB_ROWS[row.n] && (
+                      <ul className="toc__sub" aria-label={SUB_ROWS[row.n].label}>
+                        {SUB_ROWS[row.n].rows.map((extra) => (
                           <li key={extra.to}>
                             <ExtraLine row={extra} />
                           </li>
